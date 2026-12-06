@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haxz0.github.io/sitemap.xml
