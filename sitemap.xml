@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://haxz0.github.io/</loc></url><url><loc>https://haxz0.github.io/cv.html</loc></url><url><loc>https://haxz0.github.io/projects/hollowkin.html</loc></url><url><loc>https://haxz0.github.io/projects/house-of-ghosts.html</loc></url><url><loc>https://haxz0.github.io/projects/pewpewarena.html</loc></url><url><loc>https://haxz0.github.io/projects/chess-defense.html</loc></url><url><loc>https://haxz0.github.io/projects/kynetik.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://haxz0.github.io/</loc></url>
+  <url><loc>https://haxz0.github.io/cv.html</loc></url>
+  <url><loc>https://haxz0.github.io/projects/hollowkin.html</loc></url>
+  <url><loc>https://haxz0.github.io/projects/house-of-ghosts.html</loc></url>
+  <url><loc>https://haxz0.github.io/projects/pewpewarena.html</loc></url>
+</urlset>
