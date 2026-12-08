@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A school project built around a low-poly, one-life sniper duel.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>PewPewArena — Leo van Dalfsen</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portfolio.css">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <div class="nav-links">
+        <a href="/#projects">Work</a>
+        <a href="/#about">About</a>
+        <a href="/cv.html">CV</a>
+        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap case-page" id="main">
+    <a class="backlink underlink" href="/#projects"><span aria-hidden="true">←</span> Work</a>
+    <header class="case-head">
+      <p class="mono">School project</p>
+      <h1>PewPewArena</h1>
+      <p class="lede">A school project built around a low-poly, one-life sniper duel.</p>
+
+    </header>
+
+    <div class="case-layout">
+      <dl class="case-facts">
+        <div><dt>Engine</dt><dd>Unity</dd></div>
+        <div><dt>Format</dt><dd>1v1 / best of three</dd></div>
+        <div><dt>Focus</dt><dd>Round flow and feedback</dd></div>
+      </dl>
+      <div class="prose">
+        <section>
+          <h2>Keeping the duel readable</h2>
+          <p>Each player gets one life per round. The first player to win two rounds wins the match. The small rule set makes it possible to focus on how quickly the player can read the start of a round, a hit and the result.</p>
+        </section>
+        <section>
+          <h2>Building the smallest complete match</h2>
+          <p>The MVP centres on the duel loop: start the round, resolve the elimination, update the score and either reset the round or end the match. That gives playtests a defined sequence to check before introducing extra modes or weapons.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 2D survival sandbox about living alongside predators that can hunt, adapt to terrain and catch other creatures on their own.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Hollowkin — Leo van Dalfsen</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portfolio.css">
+  <script src="/weaver-diagram.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <div class="nav-links">
+        <a href="/#projects">Work</a>
+        <a href="/#about">About</a>
+        <a href="/cv.html">CV</a>
+        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap case-page" id="main">
+    <a class="backlink underlink" href="/#projects"><span aria-hidden="true">←</span> Work</a>
+    <header class="case-head">
+      <p class="mono">Personal project · In development</p>
+      <h1>Hollowkin</h1>
+      <p class="lede">A 2D survival sandbox about living alongside predators that can hunt, adapt to terrain and catch other creatures on their own.</p>
+
+    </header>
+    <figure class="case-image">
+      <img src="/assets/hollowkin-concept.webp" width="1200" height="372" alt="A small creature looks towards a lantern-lit shelter from a moss-covered branch">
+      <figcaption class="mono">Hollowkin environment concept art</figcaption>
+    </figure>
+    <div class="case-layout">
+      <dl class="case-facts">
+        <div><dt>Engine</dt><dd>Unity / C#</dd></div>
+        <div><dt>Focus</dt><dd>Creature AI, locomotion and simulation</dd></div>
+        <div><dt>Featured system</dt><dd>The Hollow Weaver</dd></div>
+      </dl>
+      <div class="prose">
+        <section>
+          <h2>A predator with a life of its own</h2>
+          <p>Early on, the player is prey. They forage and learn where it’s safe to travel. The Hollow Weaver is built around that relationship. It makes a nest, senses vibrations on its silk and can grab another creature even when the player is somewhere else.</p>
+        </section>
+        <section>
+          <h2>Making the hunt work on uneven terrain</h2>
+          <p>The spider must stay supported by its legs while handling prey. Its web serves as a surface for the spider and a trap for other creatures. Once prey is entangled, the spider can approach, sting, wrap and haul it back to the nest.</p>
+          <p>One problem was timing. Prey could travel five to seven body lengths after getting caught, and the spider could take over two minutes to land its first sting. The scenario measures both the time and the movement so a quick sting can’t hide prey slipping far across the web.</p>
+        </section>
+        <section>
+          <h2>Testing the encounter</h2>
+          <p>The Phase 13.3 report records 40 passing runs in the HW30 scenario using a 15-second deadline. Every run kept at least four feet planted while handling prey. These results cover the measured scenario.</p>
+          <dl class="results">
+            <div><dt>Passing runs</dt><dd>40/40</dd></div>
+            <div><dt>Median time to sting</dt><dd>2.8 s</dd></div>
+            <div><dt>Median prey travel before sting</dt><dd>1.16 body lengths</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>How the web tells the spider where to look</h2>
+          <p>When prey touches a strand, the spider can pick up the disturbance and respond. The sketch below illustrates that signal from two points on a web.</p>
+          <figure class="web-demo" id="web-demo" hidden>
+            <figcaption>Interactive diagram of a vibration reaching the Weaver. The diagram uses a simplified web.</figcaption>
+            <canvas width="720" height="300" aria-hidden="true"></canvas>
+            <div class="demo-controls" aria-label="Choose a strand to disturb">
+              <button type="button" data-strand="left" aria-pressed="false">Disturb left strand</button>
+              <button type="button" data-strand="right" aria-pressed="false">Disturb right strand</button>
+            </div>
+            <p class="demo-status" role="status">The Weaver is waiting at the centre of the web.</p>
+          </figure>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+</body>
+</html>
