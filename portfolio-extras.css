@@ -27,15 +27,15 @@ kbd{font:inherit;border:1px solid var(--line);padding:.06rem .3rem;color:var(--m
 .lab-slider output{color:var(--accent);font-family:var(--mono)}
 .lab-side .lab-note{font-size:.75rem;border-top:1px solid var(--line);padding-top:.7rem}
 .case-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.case-tools button{font-family:var(--body)}
-.case-contents{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
+.case-facts>dl{margin:0}.case-contents{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
 .case-contents ol{padding:0;margin:.55rem 0 0;list-style:none;display:grid;gap:.5rem}.case-contents a{font-size:.78rem;line-height:1.4;color:var(--muted);text-decoration:none}.case-contents a:hover,.case-contents a[aria-current=location]{color:var(--accent);text-decoration:underline}
 .case-image .image-zoom{display:block;width:100%;border:0;padding:0;position:relative;background:transparent;cursor:zoom-in}
 .image-zoom-label{position:absolute;bottom:.75rem;right:.75rem;background:#111e;color:#f2f0e9;padding:.35rem .6rem;font:600 .72rem/1.4 var(--mono);border:1px solid #ffffff35}
 .image-dialog{width:min(1100px,calc(100% - 24px));margin:auto;max-height:94dvh}.image-dialog img{width:100%;max-height:78dvh;object-fit:contain;background:#080b09}
 .image-dialog .dialog-top h2{font-size:.95rem}.copy-feedback{font-size:.78rem;align-self:center;color:var(--accent)}
 .motion-on .site-dialog[open]{animation:dialog-enter .22s ease-out both}@keyframes dialog-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:901px){.case-page:not(.cv-page) .case-facts{position:sticky;top:6.4rem;max-height:calc(100vh - 8rem);overflow:auto}}
+@media(min-width:901px){.case-page.has-case-toc .case-facts{position:sticky;top:6.4rem;max-height:calc(100vh - 8rem);overflow:auto}}
 @media(max-width:850px){.lab-shell{grid-template-columns:1fr}.lab-side{border-top:1px solid var(--line)}}
-@media(max-width:650px){.quick-open kbd{display:none}.quick-open{font-size:.69rem;padding:.3rem .4rem}.nav-links{gap:.4rem .8rem}.case-contents{grid-column:1/-1}.site-dialog{margin-top:8vh}}
+@media(max-width:650px){.quick-open kbd{display:none}.quick-open{font-size:.69rem;padding:.3rem .4rem}.nav-links{gap:.4rem .8rem}.case-facts>dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;grid-column:1/-1}.case-contents{grid-column:1/-1}.site-dialog{margin-top:8vh}}
 @media(prefers-reduced-motion:reduce){.site-dialog{animation:none!important}}
 @media print{.quick-open,.case-tools,.case-contents,.site-dialog,.image-zoom-label,.lab-section{display:none!important}.case-facts{position:static!important;max-height:none!important;overflow:visible!important}}
