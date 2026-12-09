@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A 2D survival sandbox about living alongside predators that can hunt, adapt to terrain and catch other creatures on their own.">
-  <meta name="theme-color" content="#f5f2e9">
+  <meta name="theme-color" content="#111311">
   <title>Hollowkin — Leo van Dalfsen</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="/portfolio.css?v=20261209">
   <script src="/weaver-diagram.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">LV.</span><span>Leo van Dalfsen</span></a>
       <div class="nav-links">
         <a href="/#projects">Work</a>
+        <a href="/#skills">Skills</a>
         <a href="/#about">About</a>
         <a href="/cv.html">CV</a>
-        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -28,7 +29,7 @@
     <header class="case-head">
       <p class="mono">Personal project · In development</p>
       <h1>Hollowkin</h1>
-      <p class="lede">A 2D survival sandbox about living alongside predators that can hunt, adapt to terrain and catch other creatures on their own.</p>
+      <p class="lede">A 2D survival sandbox where the player is part of an ecosystem, not the centre of it. Procedural movement, physics and autonomous creature behaviour make every encounter a systems problem.</p>
 
     </header>
     <figure class="case-image">
@@ -37,22 +38,24 @@
     </figure>
     <div class="case-layout">
       <dl class="case-facts">
+        <div><dt>Project type</dt><dd>Personal project · in development</dd></div>
         <div><dt>Engine</dt><dd>Unity / C#</dd></div>
         <div><dt>Focus</dt><dd>Creature AI, locomotion and simulation</dd></div>
+        <div><dt>My focus</dt><dd>System design, integration, iteration and validation</dd></div>
         <div><dt>Featured system</dt><dd>The Hollow Weaver</dd></div>
       </dl>
       <div class="prose">
         <section>
-          <h2>A predator with a life of its own</h2>
+          <h2>The design challenge</h2>
           <p>Early on, the player is prey. They forage and learn where it’s safe to travel. The Hollow Weaver is built around that relationship. It makes a nest, senses vibrations on its silk and can grab another creature even when the player is somewhere else.</p>
         </section>
         <section>
-          <h2>Making the hunt work on uneven terrain</h2>
+          <h2>Technical breakdown: autonomous hunting</h2>
           <p>The spider must stay supported by its legs while handling prey. Its web serves as a surface for the spider and a trap for other creatures. Once prey is entangled, the spider can approach, sting, wrap and haul it back to the nest.</p>
           <p>One problem was timing. Prey could travel five to seven body lengths after getting caught, and the spider could take over two minutes to land its first sting. The scenario measures both the time and the movement so a quick sting can’t hide prey slipping far across the web.</p>
         </section>
         <section>
-          <h2>Testing the encounter</h2>
+          <h2>Measured results</h2>
           <p>The Phase 13.3 report records 40 passing runs in the HW30 scenario using a 15-second deadline. Every run kept at least four feet planted while handling prey. These results cover the measured scenario.</p>
           <dl class="results">
             <div><dt>Passing runs</dt><dd>40/40</dd></div>
@@ -73,9 +76,12 @@
             <p class="demo-status" role="status">The Weaver is waiting at the centre of the web.</p>
           </figure>
         </section>
+<section><h2>Beyond the Weaver</h2><p>Hollowkin also explores streamed terrain, persistent terrain changes, creature anatomy, environmental hazards and survival progression. The long-term goal is to make the systems interact naturally rather than rely on scripted encounters.</p><ul><li>Procedural creature movement and IK-driven foot placement.</li><li>Autonomous AI that reacts to nearby creatures and environmental constraints.</li><li>Persistent world state and simulation detail that can vary with distance.</li><li>Colony, building and survival interactions informed by playtesting.</li></ul></section>
+<section><h2>How I iterate</h2><p>I use AI-assisted development alongside Unity, Git, scenario tests and manual playtesting. A passing test is only part of the evidence: movement should look natural and the resulting encounters should feel good to play. The project is still in development, and the reported metrics are from a particular validation milestone rather than the whole game.</p></section>
       </div>
     </div>
+    <div class="case-next"><a class="underlink" href="/#projects">← All projects</a><a class="underlink" href="/projects/house-of-ghosts.html">Next project: House of Ghosts ↗</a></div>
   </main>
-  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+  <footer class="wrap site-footer"><span>© 2026 Leo van Dalfsen · Built for GitHub Pages</span><a href="/#projects">Selected work ↗</a></footer>
 </body>
 </html>
