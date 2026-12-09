@@ -68,6 +68,8 @@
   function applyMotion(){
     root.classList.toggle('motion-on',enabled);
     button.setAttribute('aria-pressed',String(enabled));
+    button.disabled=preference.matches;
+    button.title=preference.matches?'Reduced motion is enabled in your system settings.':'Toggle decorative animations';
     button.querySelector('.motion-state').textContent=enabled?'ON':'OFF';
     if(canvas){canvas.hidden=!enabled;if(enabled)resizeField();}
     syncField();
