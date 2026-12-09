@@ -1,0 +1,28 @@
+
+/* Personality layer — local, optional and accessible. */
+.brand-icon{width:30px;height:30px;display:block}.ui-icon{width:1.05rem;height:1.05rem;display:inline-block;flex:none;vertical-align:middle}
+.skill-symbol{display:flex;justify-content:space-between;align-items:center}.skill-symbol .ui-icon{width:1.65rem;height:1.65rem}
+.footer-settings{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.footer-settings button,.footer-discovery{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 .68rem/1.35 var(--mono);letter-spacing:.025em;padding:.35rem .55rem;cursor:pointer;white-space:nowrap}
+.footer-settings button:hover,.footer-discovery:hover{border-color:var(--accent);color:var(--ink)}
+.footer-settings button[aria-pressed=true] .ui-icon,.footer-discovery .ui-icon{color:var(--accent)}
+.weaver-trail{height:82px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);margin:0 auto 0;isolation:isolate}
+.weaver-trail::before{content:"";position:absolute;left:0;right:0;bottom:15px;height:1px;background:linear-gradient(90deg,transparent,#53634a 12%,#53634a 88%,transparent);opacity:.65}
+.weaver-trail::after{content:"";position:absolute;inset:auto 0 0;height:15px;background:repeating-linear-gradient(90deg,transparent 0 39px,#293429 39px 40px);opacity:.5;pointer-events:none}
+.trail-label{position:absolute;top:3px;left:0;color:var(--muted);font:600 .62rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.weaver-mascot{position:absolute;bottom:12px;left:0;width:104px;height:58px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;transform:translateX(var(--weaver-x,12px));z-index:1}
+.weaver-mascot svg{width:100%;height:100%;display:block;overflow:visible}.weaver-mascot .leg{fill:none;stroke:#8da17c;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.weaver-mascot .rear-leg{stroke:#59684e;stroke-width:1.45}
+.weaver-mascot .shell{fill:#151d16;stroke:#a8c68a;stroke-width:1.15}.weaver-mascot .eye{fill:#c6ec83}.weaver-mascot .shell-seam{stroke:#586e4a;fill:none;stroke-width:1}
+.weaver-mascot:hover .shell,.weaver-mascot:focus-visible .shell{stroke:var(--accent)}.weaver-mascot:hover .eye{fill:#e9ffbf}
+.discovery-summary{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.15rem;border-bottom:1px solid var(--line);gap:1rem}
+.discovery-summary p{font-size:.84rem;color:var(--muted)}.discovery-summary strong{font:800 1.6rem/1 var(--mono);color:var(--accent);white-space:nowrap}
+.discovery-list{display:grid;gap:.5rem;padding:1rem;list-style:none;margin:0}
+.discovery-item{display:flex;gap:.7rem;align-items:start;border:1px solid var(--line);padding:.75rem}
+.discovery-item .ui-icon{width:1.2rem;height:1.2rem;margin-top:.2rem;color:var(--muted)}
+.discovery-item.found .ui-icon{color:var(--accent)}.discovery-item strong{display:block;font-size:.86rem}.discovery-item p{color:var(--muted);font-size:.76rem}
+.discovery-toast{position:fixed;z-index:30;right:1rem;bottom:1rem;max-width:min(360px,calc(100% - 2rem));padding:.85rem 1rem;background:#20291e;color:var(--ink);border:1px solid #6e8d55;box-shadow:0 10px 40px #0006;display:flex;gap:.7rem;align-items:start;pointer-events:none}
+.discovery-toast .ui-icon{color:var(--accent);width:1.5rem;height:1.5rem;margin-top:.2rem}.discovery-toast strong{display:block;font-size:.9rem}.discovery-toast small{display:block;color:var(--accent);font:600 .68rem/1.4 var(--mono);text-transform:uppercase}.discovery-toast p{color:var(--muted);font-size:.75rem;margin:.2rem 0 0}
+.motion-on .discovery-toast{animation:toast-in .3s ease-out both}@keyframes toast-in{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.console-egg{color:var(--accent)}
+@media(max-width:650px){.site-footer{gap:.65rem}.footer-settings{width:100%;justify-content:flex-start}.weaver-trail{height:70px}.weaver-mascot{width:90px;height:51px}}
+@media print{.footer-settings,.footer-discovery,.weaver-trail,.discovery-toast{display:none!important}}
