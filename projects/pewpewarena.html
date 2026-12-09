@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A school project built around a low-poly, one-life sniper duel.">
-  <meta name="theme-color" content="#f5f2e9">
+  <meta name="theme-color" content="#111311">
   <title>PewPewArena — Leo van Dalfsen</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="/portfolio.css?v=20261209">
 
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">LV.</span><span>Leo van Dalfsen</span></a>
       <div class="nav-links">
         <a href="/#projects">Work</a>
+        <a href="/#skills">Skills</a>
         <a href="/#about">About</a>
         <a href="/cv.html">CV</a>
-        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -39,6 +40,7 @@
 
     <div class="case-layout">
       <dl class="case-facts">
+        <div><dt>Project type</dt><dd>School project · MVP</dd></div>
         <div><dt>Engine</dt><dd>Unity</dd></div>
         <div><dt>Format</dt><dd>1v1 / best of three</dd></div>
         <div><dt>Focus</dt><dd>Round flow and feedback</dd></div>
@@ -52,9 +54,11 @@
           <h2>Building the smallest complete match</h2>
           <p>The MVP centres on the duel loop: start the round, resolve the elimination, update the score and either reset the round or end the match. That gives playtests a defined sequence to check before introducing extra modes or weapons.</p>
         </section>
+<section><h2>Match flow</h2><p>The core design can be expressed as a small state sequence:</p><ol><li>Round begins; both players have one life.</li><li>An elimination resolves the round.</li><li>The score updates and the next round starts, unless a player has won twice.</li><li>The match ends with a clear result.</li></ol><p>Keeping this sequence explicit makes it easier to reason about UI feedback and test round transitions without expanding the scope prematurely.</p></section><section><h2>What I learned</h2><p>A narrow MVP makes it easier to identify what needs work. In a competitive prototype, readable feedback and consistent rules matter more than a long feature list. This is a school project; the illustration is concept art, not a screenshot of the build.</p></section>
       </div>
     </div>
+    <div class="case-next"><a class="underlink" href="/#projects">← All projects</a><a class="underlink" href="/projects/hollowkin.html">Next project: Hollowkin ↗</a></div>
   </main>
-  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+  <footer class="wrap site-footer"><span>© 2026 Leo van Dalfsen · Built for GitHub Pages</span><a href="/#projects">Selected work ↗</a></footer>
 </body>
 </html>
