@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A Unity VR horror prototype exploring how your hands interact with objects in a dark room.">
-  <meta name="theme-color" content="#f5f2e9">
+  <meta name="theme-color" content="#111311">
   <title>House of Ghosts — Leo van Dalfsen</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="/portfolio.css?v=20261209">
 
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">LV.</span><span>Leo van Dalfsen</span></a>
       <div class="nav-links">
         <a href="/#projects">Work</a>
+        <a href="/#skills">Skills</a>
         <a href="/#about">About</a>
         <a href="/cv.html">CV</a>
-        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -39,6 +40,7 @@
 
     <div class="case-layout">
       <dl class="case-facts">
+        <div><dt>Project type</dt><dd>Personal VR prototype</dd></div>
         <div><dt>Engine</dt><dd>Unity</dd></div>
         <div><dt>Stack</dt><dd>OpenXR / XR Interaction Toolkit</dd></div>
         <div><dt>Focus</dt><dd>Physical interaction and inventory</dd></div>
@@ -53,9 +55,11 @@
           <p>The belt prefab groups item locations around the player’s body. It gives the prototype a way to explore where items should sit and how players find them while looking elsewhere.</p>
           <p><a href="https://github.com/HaXz0/HouseOfGhosts/blob/main/Assets/HouseOfGhosts/Ferron/Models/Prefabs/VrBelt.prefab">Inspect the belt prefab on GitHub ↗</a></p>
         </section>
+<section><h2>Technical priorities</h2><p>VR interaction has to work from a range of hand positions, not just a single mouse click. My focus is to explore how grab locations, object state and interaction feedback fit together, while keeping the player aware of what their hands can do.</p><ul><li>Physical switches with visible state feedback.</li><li>Spatial belt inventory and hand-based item access.</li><li>Unity XR interaction workflow and headset-oriented testing.</li></ul></section><section><h2>Evidence and next steps</h2><p>This is a prototype, not a released horror game. The linked Unity repository is available for inspection; the illustration above is concept art rather than gameplay footage.</p><p><a href="https://github.com/HaXz0/HouseOfGhosts">Inspect the project source ↗</a></p></section>
       </div>
     </div>
+    <div class="case-next"><a class="underlink" href="/#projects">← All projects</a><a class="underlink" href="/projects/pewpewarena.html">Next project: PewPewArena ↗</a></div>
   </main>
-  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+  <footer class="wrap site-footer"><span>© 2026 Leo van Dalfsen · Built for GitHub Pages</span><a href="/#projects">Selected work ↗</a></footer>
 </body>
 </html>
