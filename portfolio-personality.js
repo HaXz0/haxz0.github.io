@@ -32,7 +32,7 @@
     }catch{}
   }
   soundButton.addEventListener('click',()=>{sound=!sound;save('sound',sound);renderSound();if(sound)tone('confirm');});settings.append(soundButton);renderSound();
-  document.addEventListener('click',e=>{const target=e.target.closest?.('button,a[href]');if(!e.isTrusted||!target||target===soundButton||target.disabled||target.matches('[data-lab-pulse],.weaver-mascot,.footer-discovery'))return;tone(target.matches('[aria-pressed],.dialog-close')?'confirm':'click');});
+  document.addEventListener('click',e=>{const target=e.target.closest?.('button,a[href]');if(!e.isTrusted||!target||target===soundButton||target.disabled||target.matches('[data-lab-pulse],.weaver-mascot,.footer-discovery,.quick-open'))return;tone(target.matches('[aria-pressed],.dialog-close')?'confirm':'click');});
   // Field notes: achievement flags live only in this browser.
   const definitions=[
     ['navigator','Pathfinder','Use the quick-navigation palette.'],
@@ -77,7 +77,7 @@
   const maxX=()=>Math.max(12,trail.clientWidth-width()-12);
   const moving=()=>document.documentElement.classList.contains('motion-on')&&!reduce.matches;
   const lerp=(a,b,t)=>a+(b-a)*t;
-  function resetLegs(){for(const l of legs){l.phase=((l.local+l.side+1)%2)*.5;l.foot=x+width()/2+dir*(l.local-1.5)*15;l.start=l.end=l.foot;l.previous=l.phase;}initialized=true;}
+  function resetLegs(){for(const l of legs){l.phase=((l.local+(l.side===1?1:0))%2)*.5;l.foot=x+width()/2+dir*(l.local-1.5)*15;l.start=l.end=l.foot;l.previous=l.phase;}initialized=true;}
   function pose(dt,speed){
     const scale=104/width(),bodyBob=speed?Math.sin(simTime*8)*1.3:0;
     body.setAttribute('transform',dir===1?'translate(0 '+bodyBob+')':'translate(104 '+bodyBob+') scale(-1 1)');
@@ -99,7 +99,7 @@
     frame=0;if(!moving()||!visible||document.hidden)return;
     const dt=last?Math.min(.045,(t-last)/1000):0;last=t;
     let speed=focus||t<restUntil?0:24;
-    if(pointer!==null&&!focus&&t>=restUntil){const distance=pointer-(x+width()/2);if(Math.abs(distance)<80){const away=distance>0?-1:1;if(dir!==away){dir=away;simTime=0;resetLegs();}speed=45;}}
+    if(pointer!==null&&!focus&&t>=restUntil){const distance=pointer-(x+width()/2);if(Math.abs(distance)<80){const away=distance>0?-1:1;if((away<0&&x>13)||(away>0&&x<maxX()-1)){if(dir!==away){dir=away;simTime=0;resetLegs();}speed=45;}else speed=0;}}
     if(speed){if(x<=12&&dir<0||x>=maxX()&&dir>0){dir*=-1;simTime=0;resetLegs();restUntil=t+450;speed=0;}else{x=Math.max(12,Math.min(maxX(),x+dir*speed*dt));simTime+=dt;}}
     pose(dt,speed);frame=requestAnimationFrame(tick);
   }
