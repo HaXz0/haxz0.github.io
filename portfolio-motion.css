@@ -1,0 +1,42 @@
+
+/* Motion layer — decorative only; the site remains readable without JavaScript. */
+.hero{position:relative;isolation:isolate}
+.hero-main,.hero-aside{position:relative;z-index:1}
+.hero-field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82;mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 80%,transparent 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 74% 40%,#38532839,transparent 59%);opacity:.6}
+.motion-on .hero::before{animation:ambient-breathe 12s ease-in-out infinite alternate}
+.hero-main{background:radial-gradient(ellipse at 15% 50%,#111311a6,transparent 82%)}
+.hero h1 .headline-line{display:block}
+.motion-on .hero h1 .headline-line{animation:headline-in .85s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--line-index,0)*110ms + 80ms)}
+.motion-on .hero-main>.eyebrow{animation:enter-soft .55s ease-out both}
+.motion-on .hero-copy{animation:enter-soft .7s .36s ease-out both}
+.motion-on .hero-main>.actions{animation:enter-soft .7s .47s ease-out both}
+.motion-on .hero-aside{animation:enter-soft .85s .25s ease-out both}
+.motion-on .case-head h1{animation:enter-soft .7s cubic-bezier(.16,1,.3,1) both}
+.motion-on .case-head .lede{animation:enter-soft .65s .13s ease-out both}
+.motion-on .arrived{animation:section-arrive .7s cubic-bezier(.16,1,.3,1) both}
+.motion-on .skill-grid article:nth-child(2).arrived,.motion-on .project-card:nth-child(2).arrived{animation-delay:70ms}
+.motion-on .skill-grid article:nth-child(3).arrived{animation-delay:140ms}
+.motion-on .skill-grid article:nth-child(4).arrived{animation-delay:210ms}
+.motion-on .status-dot{animation:status-breathe 3s ease-in-out infinite}
+@keyframes headline-in{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:translateY(0)}}
+@keyframes enter-soft{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes section-arrive{from{opacity:.55;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes status-breathe{0%,100%{box-shadow:0 0 0 3px #c6ec831a}50%{box-shadow:0 0 0 6px #c6ec8308}}
+@keyframes ambient-breathe{from{opacity:.35;transform:translateX(-1%)}to{opacity:.82;transform:translateX(1%)}}
+.nav-links a:not(.nav-github){position:relative}
+.nav-links a:not(.nav-github)::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.nav-links a:not(.nav-github):hover::after,.nav-links a[aria-current]::after{transform:scaleX(1)}
+.motion-on .nav-links a::after{transition:transform .23s ease}
+.reading-progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:12;transform:scaleX(0);transform-origin:left;background:var(--accent);pointer-events:none}
+.motion-toggle{display:inline-flex;align-items:center;gap:.45rem;background:transparent;border:1px solid var(--line);color:var(--muted);padding:.35rem .55rem;cursor:pointer;font:600 .68rem/1.35 var(--mono);letter-spacing:.03em;white-space:nowrap}
+.motion-toggle:hover{border-color:var(--accent);color:var(--ink)}.motion-icon{color:var(--accent)}.motion-state{color:var(--ink)}
+.motion-on .project-card,.motion-on .feature,.motion-on .hero-aside,.motion-on .skill-grid article{position:relative;isolation:isolate}
+.motion-on .project-card::after,.motion-on .feature::after,.motion-on .hero-aside::after,.motion-on .skill-grid article::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),#c6ec8312,transparent 75%);opacity:0;transition:opacity .25s ease}
+@media(hover:hover) and (pointer:fine){.motion-on .project-card:hover::after,.motion-on .feature:hover::after,.motion-on .hero-aside:hover::after,.motion-on .skill-grid article:hover::after{opacity:1}.motion-on .project-card,.motion-on .feature,.motion-on .hero-aside{transition:border-color .25s ease}.motion-on .project-card:hover,.motion-on .feature:hover,.motion-on .hero-aside:hover{border-color:#687b52}.motion-on .project-body h3 span,.motion-on .button span,.motion-on .outline-button span{display:inline-block;transition:transform .22s ease}.motion-on .project-body h3 a:hover span,.motion-on .button:hover span,.motion-on .outline-button:hover span{transform:translate(3px,-2px)}}
+.motion-on{scroll-behavior:smooth}
+html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html:not(.motion-on) .feature-visual:hover img,html:not(.motion-on) .project-image:hover img{transform:none}
+@media(max-width:650px){.hero-field{opacity:.5}.hero::before{opacity:.35}.hero-main{background:none}.motion-toggle{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.hero-field{display:none!important}.motion-on *, .motion-on *::before,.motion-on *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.feature-visual:hover img,.project-image:hover img{transform:none!important}}
+@media print{.hero-field,.reading-progress,.motion-toggle,.hero::before{display:none!important}*{animation:none!important;transition:none!important;transform:none!important}}
