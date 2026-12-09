@@ -1,1 +1,109 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Curriculum vitae — Leo van Dalfsen's game development portfolio"><meta name="theme-color" content="#101317"><title>Curriculum vitae | Leo van Dalfsen</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">LV<span>.</span></a><button class="menu" aria-expanded="false" aria-controls="nav-links">Menu</button><div class="navlinks" id="nav-links"><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#about">About</a><a href="cv.html">CV</a><a href="index.html#contact">Contact ↗</a></div></nav></header><main id="main" class="case cv"><a class="back" href="index.html">← Portfolio</a><div class="eyebrow" style="margin-top:25px">Curriculum vitae</div><h1>Leo van Dalfsen</h1><p class="lead">Game development student · Gameplay programming &amp; immersive development · Netherlands</p><div class="actions"><a class="btn primary" href="assets/Leo-van-Dalfsen-CV.pdf" download>Download PDF ↗</a><a class="btn" href="https://github.com/HaXz0">GitHub ↗</a><button class="btn" id="print-cv" style="background:transparent;color:inherit">Print CV</button></div><h2>Profile</h2><p>Immersive Developer &amp; Designer student interested in gameplay programming, systemic game design, procedural simulation and VR. Enjoys creating practical Unity prototypes and iterating on technical challenges.</p><h2>Education</h2><div class="timeline"><article><span class="label">2025 — present</span><h3>Deltion College, Zwolle</h3><p>Immersive Developer &amp; Designer · MBO level 4</p></article><article><span class="label">Completed 2025</span><h3>Van der Capellen College</h3><p>VMBO-TL (MAVO)</p></article></div><h2>Selected projects</h2><div class="timeline"><article><h3><a href="projects/hollowkin.html">Hollowkin ↗</a></h3><p>2D survival sandbox; physics-based creatures, procedural locomotion and ecosystem simulation. Active personal project.</p></article><article><h3><a href="projects/house-of-ghosts.html">House of Ghosts ↗</a></h3><p>VR horror prototype with XR environmental interactions and physical player interaction.</p></article><article><h3><a href="projects/pewpewarena.html">PewPewArena ↗</a></h3><p>Student project exploring round-based 1v1 sniper duels and a focused gameplay loop.</p></article><article><h3><a href="projects/chess-defense.html">Chess Defense ↗</a></h3><p>Tutorial-derived Unity learning project exploring tower-defense gameplay and UI.</p></article></div><h2>Technical interests &amp; tools</h2><dl><dt>Programming</dt><dd>C#, Unity, gameplay and interaction systems</dd><dt>Game technology</dt><dd>Unity URP, procedural simulation, physics, AI</dd><dt>Immersive development</dt><dd>OpenXR, XR Interaction Toolkit, VR prototyping</dd><dt>Workflow</dt><dd>Git, GitHub, VS Code, Linux, iterative testing</dd></dl><h2>Languages</h2><p>Dutch, English</p><h2>Links</h2><p><a class="textlink" href="https://github.com/HaXz0">github.com/HaXz0 ↗</a></p></main><footer><div class="wrap"><span>© 2026 Leo van Dalfsen</span><a href="https://github.com/HaXz0">GitHub ↗</a></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curriculum vitae — Leo van Dalfsen, gameplay programming student at Deltion College.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Curriculum vitae — Leo van Dalfsen</title>
+  <link rel="canonical" href="https://haxz0.github.io/cv.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portfolio.css">
+  <style>
+    .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.1rem; }
+    .cv-actions button { cursor: pointer; }
+    .cv-entry + .cv-entry { margin-top: 1.1rem; }
+    .cv-entry h3 { font-size: 1.08rem; line-height: 1.35; margin-bottom: .2rem; }
+    .cv-entry .mono { color: var(--muted); margin-bottom: .25rem; }
+    @media print {
+      @page { margin: 15mm; }
+      body { background: white; color: black; font-size: 10pt; }
+      .site-header, .site-footer, .skip, .backlink, .cv-actions { display: none; }
+      .wrap { width: 100%; }
+      .case-page { padding: 0; }
+      .case-head { margin: 0 0 1rem; }
+      .case-head h1 { font-size: 32pt; letter-spacing: -.04em; }
+      .case-head .lede { font-size: 12pt; }
+      .case-layout { grid-template-columns: 1fr 2fr; gap: 1rem; margin-top: 1rem; }
+      .prose section + section { margin-top: 1rem; }
+      .prose h2 { font-size: 15pt; }
+      .cv-entry, .case-facts div { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="/">Leo van Dalfsen</a>
+      <div class="nav-links">
+        <a href="/#projects">Work</a>
+        <a href="/#about">About</a>
+        <a href="/cv.html" aria-current="page">CV</a>
+        <a href="https://github.com/HaXz0">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap case-page" id="main">
+    <a class="backlink underlink" href="/"><span aria-hidden="true">←</span> Portfolio</a>
+    <div class="case-head">
+      <p class="mono">Curriculum vitae</p>
+      <h1>Leo van Dalfsen</h1>
+      <p class="lede">Game development student · Gameplay programming &amp; immersive development · Netherlands</p>
+      <div class="cv-actions">
+        <button class="button" type="button" id="print-cv">Print / save as PDF <span aria-hidden="true">↗</span></button>
+        <a class="underlink" href="https://github.com/HaXz0">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="case-layout">
+      <aside class="case-facts" aria-label="Skills and languages">
+        <dl>
+          <div><dt>Programming</dt><dd>C#, Unity, gameplay and interaction systems</dd></div>
+          <div><dt>Game technology</dt><dd>Unity URP, procedural simulation, physics, AI</dd></div>
+          <div><dt>Immersive development</dt><dd>OpenXR, XR Interaction Toolkit, VR prototyping</dd></div>
+          <div><dt>Workflow</dt><dd>Git, GitHub, VS Code, Linux, iterative testing</dd></div>
+          <div><dt>Languages</dt><dd>Dutch, English</dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/HaXz0">github.com/HaXz0</a></dd></div>
+        </dl>
+      </aside>
+      <div class="prose">
+        <section>
+          <h2>Profile</h2>
+          <p>Immersive Developer &amp; Designer student interested in gameplay programming, systemic game design, procedural simulation and VR. Enjoys creating practical Unity prototypes and iterating on technical challenges.</p>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <article class="cv-entry">
+            <p class="mono">2025 — present</p>
+            <h3>Deltion College, Zwolle</h3>
+            <p>Immersive Developer &amp; Designer · MBO level 4</p>
+          </article>
+          <article class="cv-entry">
+            <p class="mono">Completed 2025</p>
+            <h3>Van der Capellen College</h3>
+            <p>VMBO-TL (MAVO)</p>
+          </article>
+        </section>
+        <section>
+          <h2>Selected projects</h2>
+          <article class="cv-entry">
+            <h3><a href="/projects/hollowkin.html">Hollowkin ↗</a></h3>
+            <p>2D survival sandbox; physics-based creatures, procedural locomotion and ecosystem simulation. Active personal project.</p>
+          </article>
+          <article class="cv-entry">
+            <h3><a href="/projects/house-of-ghosts.html">House of Ghosts ↗</a></h3>
+            <p>VR horror prototype with XR environmental interactions and physical player interaction.</p>
+          </article>
+          <article class="cv-entry">
+            <h3><a href="/projects/pewpewarena.html">PewPewArena ↗</a></h3>
+            <p>Student project exploring round-based 1v1 sniper duels and a focused gameplay loop.</p>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer"><span>Leo van Dalfsen</span><a href="/#projects">Selected work ↗</a></footer>
+  <script>document.getElementById('print-cv').addEventListener('click', () => window.print());</script>
+</body>
+</html>
