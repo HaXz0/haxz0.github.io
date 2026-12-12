@@ -36,8 +36,9 @@ themeChanged();
 
 // ---------------------------------------------------------------- stale-page check
 // GitHub Pages lets browsers keep a page for ten minutes. Each page carries the id of the build it
-// came from; if the server has a newer build, reload once. The guard stops a reload loop when a
-// cache in between still serves the old page.
+// came from; if the server has a newer build, reload once. The guard is kept per page, so every
+// stale page gets its one reload, and it stops a loop when a cache in between still serves the
+// old copy.
 async function checkBuild() {
   const mine = document.querySelector('meta[name="build"]')?.content;
   if (!mine || mine.startsWith('%') || location.protocol === 'file:') return;
@@ -46,8 +47,9 @@ async function checkBuild() {
     if (!response.ok) return;
     const { build } = await response.json();
     if (!build || build === mine) return;
-    if (sessionStorage.getItem('reloaded-for') === build) return;
-    sessionStorage.setItem('reloaded-for', build);
+    const guard = `reloaded:${location.pathname}`;
+    if (sessionStorage.getItem(guard) === build) return;
+    sessionStorage.setItem(guard, build);
     location.reload();
   } catch {
     // Offline or blocked: keep the page as it is.
