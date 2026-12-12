@@ -1,0 +1,90 @@
+---
+title: How I work
+description: What I do, what AI coding agents do, how I check the result, and how to read the evidence marks on this site.
+kind: study
+---
+<article class="study">
+<header class="study-head">
+  <p class="study-kicker">Background</p>
+  <h1>How I work</h1>
+  <p class="lead">I design game systems and direct AI coding agents that build them. This page says what that means in practice: what I do, what the agents do, and how I check that the result is real.</p>
+</header>
+
+<div class="study-body">
+
+<h2>Who does what</h2>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Me</th><th scope="col">The AI coding agents</th></tr></thead>
+  <tbody>
+    <tr><td>Decide what the game is and how it should behave</td><td>Write the code</td></tr>
+    <tr><td>Set the brief for each phase: what to build, what to measure, what counts as done</td><td>Write and run the automated tests</td></tr>
+    <tr><td>Play the builds, and put the headset on</td><td>Report what they built, what failed and what they could not do</td></tr>
+    <tr><td>Read the reports and decide what is kept, redone or cut</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The split is not the same in every project, so each project page states its own. Hollowkin is the far end: every commit in its history is co-authored by an agent. In the two school projects I also did scene, level and build work in the Unity editor myself.</p>
+
+<p>This does not make me the author of the code. It makes me the one who decides what the code has to do, and who has to notice when it does not.</p>
+
+<h2>The loop</h2>
+
+<ol class="steps">
+  <li>I play the current build and write down what is wrong or missing.</li>
+  <li>That becomes a brief: the goal, the limits, what has to be measured, and what counts as done.</li>
+  <li>An agent builds it in parts. Each part comes with tests and a report.</li>
+  <li>The tests run on fixed world seeds, many times over. A run that fails is counted. It is not dropped.</li>
+  <li>I play the result. What I find opens the next brief.</li>
+</ol>
+
+<p>A small example from House of Ghosts. The settings menu sits on your wrist and opens when you turn your hand. The first version opened when the top of the controller pointed up. With the headset on I wanted it the other way, and asked for it to open when the controller faces to the right. One sentence of feedback, one change, back on the headset.</p>
+
+<p>A large one from Hollowkin. After playing one phase I wrote that I had no idea how to build something once it had been placed. The whole next phase rebuilt construction around that complaint. <a href="/work/hollowkin/#who-made-what">The Hollowkin page</a> has the quote.</p>
+
+<h2>Why a passing test is not enough</h2>
+
+<p>An agent can write a test, make it pass and report success while the thing on screen is still wrong. One Hollowkin report marked the construction overlays as met, with passing tests. Then I played it and had no idea how building worked. Later, the Linux build had four faults that more than 800 tests had missed. They were found by driving the real build with scripted input.</p>
+
+<p>So my briefs carry rules like this one: “Do not declare a feature complete merely because a test passes.” And I ask for evidence at more than one level. This site shows which level each claim has reached.</p>
+
+<h2>How to read the marks</h2>
+
+<p>Claims on the project pages carry one or more of these marks in the margin.</p>
+
+[[key]]
+
+<p>Pictures and clips carry a label of their own. A solid outline means a real capture or recording from the project. A dashed outline means a browser demo or a concept that was made for this site.</p>
+
+<h2>What I do not claim</h2>
+
+<ul class="plainlist">
+  <li>I am not the author of the code in these projects. Each page says who or what wrote it.</li>
+  <li>Hollowkin holds more code than one person can review line by line in the time it took to make. I judge it by what it does: by playing it, by its tests, and by the measurements I ask for.</li>
+  <li>I am a second-year student, not a professional developer.</li>
+  <li>Where something is unfinished, untested or failed, the page says so.</li>
+</ul>
+
+<h2 id="this-site">How this site was made</h2>
+
+<p>This site was designed, written and built by Claude, an AI model made by Anthropic, from a brief I gave it. It read my repositories, checked the facts and numbers against them, and wrote the pages in my voice. Where a page quotes me, the words are mine.</p>
+
+<ul class="plainlist">
+  <li>The interactive demos were written for this site. They follow the games’ rules and use their numbers, but none of them is game code.</li>
+  <li>Every picture and clip is a real capture from the project it shows. Nothing here was made with an image generator.</li>
+  <li>The text is set in Piazzolla, and code and readouts in B612 Mono. Both are open-source typefaces, served from this site.</li>
+  <li>There are no cookies, no analytics and no requests to other servers. Your browser stores two things for this site and sends neither anywhere: your choice of light or dark, and what the spider on the home page has caught.</li>
+  <li>It is a static site, built by one Python script and hosted on GitHub Pages. <a href="https://github.com/HaXz0/haxz0.github.io">The source is public</a>.</li>
+</ul>
+
+<p>Last updated in [[updated]].</p>
+
+</div>
+
+<nav class="pager" aria-label="More">
+  <a href="/#work"><span>Projects</span>See the work</a>
+  <a href="/cv/"><span>One page</span>Curriculum vitae</a>
+</nav>
+</article>

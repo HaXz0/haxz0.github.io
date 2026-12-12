@@ -1,0 +1,35 @@
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+
+  :root {
+    color-scheme: light;
+    --mist: #fff;
+    --ink: #000;
+    --ink-soft: #333;
+    --rule: #bbb;
+    --rule-strong: #555;
+    --plate: #f4f4f4;
+    --ember: #000;
+  }
+
+  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.38; }
+  .masthead, .ground, .skip, .theme-toggle, .cv-actions, .pager, .sim-bar, .seq-bar, .hero-web, .hero-ridges, .band-ridge { display: none !important; }
+  a { text-decoration: none; }
+  .cv { padding: 0; }
+  .cv-sheet { max-width: none; }
+  .cv-head { flex-wrap: nowrap; align-items: flex-end; padding-bottom: 7pt; }
+  .cv-head > div { flex: 1; }
+  .cv-head h1 { font-size: 26pt; }
+  .cv-head p { font-size: 11pt; margin-top: 3pt; max-width: 95mm; }
+  .cv-head .cv-contact { font-size: 9.5pt; margin-top: 0; max-width: none; text-align: right; white-space: nowrap; }
+  .cv-section { grid-template-columns: 30mm 1fr; gap: 2pt 6mm; padding-block: 5.5pt; break-inside: avoid; }
+  .cv-section h2 { font-size: 10.5pt; }
+  .cv-item + .cv-item { margin-top: 4.5pt; }
+  .cv-tools { gap: 1.5pt 1rem; }
+  .cv-item h3 { font-size: 10.5pt; }
+  .cv-item p, .cv-tools, .cv-item .cv-when { font-size: 9.5pt; }
+  .cv-print-only { display: block; margin-top: 6pt; font-size: 9pt; }
+  .cv-screen-only { display: none; }
+  .band { background: none; padding-block: 1rem; }
+  .plate, .code, table { break-inside: avoid; }
+}

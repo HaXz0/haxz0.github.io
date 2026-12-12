@@ -1,0 +1,11 @@
+{{#each projects}}<article class="project{{#if lead}} project-lead{{/if}}">
+  <a class="project-cover" href="{{url}}" tabindex="-1" aria-hidden="true">{{{cover_html}}}</a>
+  <div class="project-body">
+    <h3><a href="{{url}}">{{title}}</a></h3>
+    <p class="project-kind">{{kind}}. {{tools}}.</p>
+    <p class="project-summary">{{summary}}</p>
+    <p class="project-role"><span class="project-role-label">My part</span> {{role}}</p>
+    <p class="project-foot">{{{evidence_html}}} <span class="project-src">Image: {{{cover_source}}}</span></p>
+  </div>
+</article>
+{{/each}}

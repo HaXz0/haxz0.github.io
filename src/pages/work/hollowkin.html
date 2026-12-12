@@ -1,0 +1,289 @@
+---
+title: Hollowkin
+description: A 2D survival and colony sandbox where creatures walk, hunt and build from rules. How the systems work, who wrote the code, and how each claim was checked.
+kind: study
+---
+<article class="study">
+<header class="study-head">
+  <p class="study-kicker"><a href="/#work">Work</a> / Personal project, in development</p>
+  <h1>Hollowkin</h1>
+  <p class="lead">A 2D survival and colony sandbox where nothing is animated by hand. Creatures walk, climb, hunt and build from rules, on terrain you can dig, flood and collapse.</p>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>Design, briefs, playtesting, every decision</dd></div>
+    <div><dt>Code written by</dt><dd>AI coding agents: GitHub Copilot, then Claude</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, C#, URP 2D</dd></div>
+    <div><dt>Started</dt><dd>1 December 2026</dd></div>
+    <div><dt>Size on 11 December</dt><dd>422 C# files, about 130,000 lines</dd></div>
+    <div><dt>Status</dt><dd>In development. No public build yet.</dd></div>
+  </dl>
+</header>
+
+<div class="study-body">
+
+[[toc]]
+
+[[seq src="hollowkin/weather" mode="fade" wide="1" kind="capture" alt="A forest of dark trees on a hillside under a pale green sky, with misty mountains behind." title="The same hillside in five kinds of weather."]]Trees, ground, sky and rain are all drawn by code. There is no image file in the project.[[/seq]]
+
+<h2>What it is</h2>
+
+<p>You play a Kin: a small animal with a pack on its back, alone at the mouth of a cave. You find food and water, light a fire, dig a home and keep away from what hunts you. Other Kin join. From then on the colony plans and builds for itself, and you can step into any member of it.</p>
+
+<p>The rule I set for the whole project is short: <em>Easy to control. Difficult to survive. Complex underneath.</em></p>
+
+<p>“Complex underneath” is meant literally. The project has no sprites, no animation clips and no prefabs. A creature is a chain of physics bodies that moves because its legs find footholds. The ground is a field of density values that can be dug anywhere, and it falls in when a roof spans too far. Water is counted cell by cell and never appears or vanishes. A creature that is far away goes on living as a record with the same body it had on screen.</p>
+
+<p class="claim">[[ev built planned]]Five species exist: the Kin, a Grazer, a Scavenger, a Stalker that hunts you, and the Hollow Weaver, an eight-legged predator that builds real webs. Four more are concepts: Dustkin, Rootkin, Gravekin and Huntkin. In the game today those four names only label sound clips.</p>
+
+[[seq src="hollowkin/descent" mode="fade" kind="capture" alt="A dark hillside with trees under a green-grey sky." title="Five depths of the generated world."]]The world is a function of position and seed, so it is the same every time and has no seams between the parts that are loaded.[[/seq]]
+
+<h2>Who made what</h2>
+
+<p>Before the systems, the authorship, because it changes how you should read everything below.</p>
+
+<p>I did not type this code. On 11 December 2026 the repository had 111 commits, and every one is co-authored by an AI coding agent: GitHub Copilot for the first 24, Claude for the 87 after that. The agents wrote the C#, the tests and the phase reports. In its first eleven days the repository grew to 422 C# files and about 130,000 lines, more than a quarter of them tests. No person types that fast.</p>
+
+<p>My part is the rest:</p>
+
+<ul class="plainlist">
+  <li>The design: which creatures exist, how the world behaves, and the rule that nothing is faked.</li>
+  <li>The brief for each phase: what to build, what to measure, and what counts as done.</li>
+  <li>Playing the builds and writing down what is wrong. Those notes open the next brief.</li>
+  <li>Deciding what is kept, redone or cut.</li>
+</ul>
+
+<p>One example of that loop. After playing the Phase 16.5 build I wrote: “The new field of view system is great. But the building system is still really not overviewable. I have no idea how to build something after it has been placed or how construction works.” Construction was redesigned in Phase 16.6 because of those sentences. The same brief holds the instruction I care most about: “Do not declare a feature complete merely because a test passes.”</p>
+
+<p>So every section below carries a mark that says how far to trust it.</p>
+
+[[key]]
+
+<h2>How a creature walks</h2>
+
+<p class="claim">[[ev built tested]]A Kin has a spine of five physics bodies, four two-bone legs and a tail, all hung on hinge joints. Nothing plays back a walk cycle. Each leg follows the same few rules.</p>
+
+<ul class="plainlist">
+  <li>Cast a ray down at the spot where the paw would like to be, a little ahead of the hip. Take the hit only if the ground is no steeper than 58°, is not the back of a surface, and lies within 98 % of the leg’s reach. Otherwise try further along, then back towards the hip.</li>
+  <li>Measure how far the planted paw trails that spot. Past 0.13 m, plus 0.045 m for every m/s of speed, it wants to step.</li>
+  <li>Two rules decide who may lift. Legs on the same body segment alternate, and with four working legs the diagonal pairs take turns. A trot comes out of that. Nobody wrote one.</li>
+  <li>Only planted legs hold the body up. A spring pulls each segment to its ride height, and the force is capped at what the planted legs under it can deliver: 1.25 body weights for a healthy leg, less for a damaged one.</li>
+</ul>
+
+<p>That cap is why injuries need no special cases. A leg with damaged nerves, muscle or bone has less strength, so the body sags on that side and the other leg hurries its step. That is a limp, and it was never animated.</p>
+
+[[sim name="gait" ratio="16/7" title="Four legs, no animation clips." alt="A small four-legged creature walks back and forth over rolling ground. Marks show where each paw wants to be and how much weight each end of the body carries."]]The same rules at small scale. Drag in the picture to reshape the ground, and injure a leg to see the limp appear. The numbers over the body are the body weights each end carries, out of what its planted legs could carry.[[/sim]]
+
+<p>One thing this is not: a walker held up by contact forces. The legs themselves do not push on the ground. The support is a force on the body, limited by what the planted legs could give, and the limbs are driven to their footholds by joint motors. “Physics-driven” here means the body only ever moves through bounded forces, and is never placed.</p>
+
+<p>Climbing uses the same idea with grip in place of footing. Every limb holds a real point on a real surface, each material has its own grip (rock 6, soil 1.2, sand 0.5, mud 0.4), and a creature only starts a climb if its limbs can hold 1.05 times its weight. On a crumbly or wet wall it slides instead.</p>
+
+[[seq src="hollowkin/climb" fps="3" kind="lab" alt="A small creature with a pack stands at the foot of a rough dark wall." title="A Kin climbs an irregular wall."]]Twelve frames, 0.4 s apart.[[/seq]]
+
+<p>Checked by 30 automated movement and navigation tests, and by 42 of 42 traversal trials in the last full run. Not checked: a person judging the motion in a structured playtest.</p>
+
+<h2>The Hollow Weaver</h2>
+
+<p class="claim">[[ev built tested]]The Weaver tested the “nothing is faked” rule harder than anything else. It surveys a cave with rays to find anchor points, then builds its web one strand at a time: frame, radials, capture rings, reinforcement. Each strand is cast from the spinneret first and only then becomes a lasting rope.</p>
+
+[[img src="hollowkin/weaver-profile" kind="lab" alt="A large dark spider with eight long jointed legs and red markings stands on flat ground in front of hazy brown mountains." title="The Hollow Weaver on flat ground."]]Each of its eight legs looks for contact in every direction it can reach: floor, wall, ceiling or its own silk. At least four stay planted. Cropped and brightened from a test capture.[[/img]]
+
+<p>A strand is a rope that can only pull. It is solved as particles joined by constraints that resist stretching and do nothing when slack, six substeps per physics step. Strands join at shared points, so a load on a capture ring travels through the radials and the frame into the rock. Sticky silk is a drag on whatever touches it, not a lock, and a struggling animal can wear it out.</p>
+
+<p>The part I like most is how the Weaver senses. A disturbance travels across connected strands and loses 28 % at every junction. The spider receives it only through a foot that is planted on a strand the signal reaches, and only while its vibration organs work. Cut the web between the prey and the spider’s feet and it feels nothing.</p>
+
+[[sim name="weaver" ratio="16/10" title="What the Weaver feels." alt="A spider sits at the hub of a web strung inside a frame. Rings show which of its feet feel a disturbance and how strongly."]]The sensing rule on its own. Move your pointer across the web or drop prey into it. A signal weakens with each junction it crosses, and the spider reacts only to what arrives at a planted foot.[[/sim]]
+
+[[seq src="hollowkin/weaver-hunt" fps="4" kind="lab" alt="A web strung across a dome-shaped cave. A large spider sits near the centre and a small animal is caught at the lower left." title="One hunt from an automated run."]]A Grazer walks into the web. The Weaver closes in, stings, wraps it and carries the cocoon up. 24 stills taken through one run with seed 4202, cropped and brightened.[[/seq]]
+
+<h3>How the hunt was checked</h3>
+
+<p>The acceptance test spawns a Weaver in a generated cave, gives it 150 simulated seconds to finish a web, puts a Grazer on the floor, and then only measures. Nothing in it is scripted. It runs 40 times: 20 world seeds, with the prey arriving from either side.</p>
+
+<div class="table-scroll">
+<table>
+  <caption>The hunt before and after the phase that reworked it, measured over those runs.</caption>
+  <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+  <tbody>
+    <tr><th>Runs that complete the hunt</th><td>5 to 7 of 8</td><td>40 of 40</td></tr>
+    <tr><th>Entanglement to first sting</th><td>0.7 to 134 s</td><td>0.68 to 13.0 s, median 2.78 s</td></tr>
+    <tr><th>Prey moved before the first sting</th><td>5 to 7 body lengths</td><td>0.78 to 1.92 body lengths</td></tr>
+    <tr><th>Capture to stored cocoon</th><td>60 to 150 s</td><td>13.7 to 26.8 s</td></tr>
+    <tr><th>Fewest feet planted while handling prey</th><td>dropped to 3</td><td>never below 4</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The 15-second limit on the first sting was not loosened to get there. This is the end of that test:</p>
+
+[[code path="Tests/PlayMode/HollowWeaverScenarioTests.cs" by="Written by an AI coding agent"]]
+Assert.Greater(preyTelemetry.FirstAttachedAt, 0f, "prey never entangled | " + preyTelemetry.Summary);
+Assert.Greater(preyTelemetry.FirstStungAt, 0f, "prey never stung | " + preyTelemetry.Summary);
+// A trapped Grazer is within a body length of the hub: an ambush predator strikes within seconds,
+// not after the prey has worn itself out. 15 s allows one failed approach and a reposition.
+Assert.Less(preyTelemetry.FirstStungAt - preyTelemetry.FirstAttachedAt, 15f,
+    "too slow from capture to the first sting | " + preyTelemetry.Summary);
+Assert.Less(preyTelemetry.HeldTime > 0f ? preyTelemetry.HeldSpeedSum / preyTelemetry.HeldTime : 99f,
+    0.5f * preyTelemetry.FreeSpeedSum / Mathf.Max(0.01f, preyTelemetry.FreeTime),
+    "silk did not at least halve the prey's movement | " + preyTelemetry.Summary);
+Assert.Greater(preyTelemetry.CocoonDoneAt, 0f, "prey never cocooned | " + preyTelemetry.Summary);
+Assert.Greater(preyTelemetry.StoredAt, 0f, "prey never stored in the web | " + preyTelemetry.Summary);
+Assert.Greater(preyTelemetry.StoredHeight, 0.25f, "stored prey must hang off the floor | " + preyTelemetry.Summary);
+Assert.Greater(preyTelemetry.FedAt, 0f, "weaver never fed | " + preyTelemetry.Summary);
+// Its legs, not just proximity, deal with the catch, and the rest of the legs keep it standing.
+Assert.Greater(preyTelemetry.HandlingTime, 1f, "no leg ever held the prey | " + preyTelemetry.Summary);
+Assert.GreaterOrEqual(preyTelemetry.MinPlantedWhileHandling, 4, "handling the prey left too few legs planted | " + preyTelemetry.Summary);
+[[/code]]
+
+<p class="claim">[[ev experimental]]What this does not prove is that the hunt looks right. The report for that phase says it plainly: no interactive playtest was done. The Weaver’s movement is also still rough. It meets its smoothness target on flat ground and misses it on walls, ceilings and uneven rock.</p>
+
+<h2>Ground that can fall on you</h2>
+
+<p class="claim">[[ev built tested]]The terrain is a grid of density values, one every 0.25 m, turned into smooth outlines and colliders with marching squares. There are eleven materials, from sand to bedrock, each with its own strength, grip and behaviour when wet. Every change to the ground is a transaction with a ledger, so a test can check that what was dug out equals what was carried off plus what still lies around.</p>
+
+<p>Dig a room too wide and the roof comes down. The rule is a span check, not stress analysis: the length of an unsupported roof against what the material above it can bridge. A soil roof 1 m thick may span 4.8 m. Sand manages 1.4 m, rock 24 m. An arch helps, and a soaked soil roof holds less than half. From 75 % of its limit the game calls a roof strained, from 90 % unstable, and past 100 % it gives a warning before it falls: 12 seconds just past the limit, under 2 seconds at three times the limit.</p>
+
+[[img src="hollowkin/structure" kind="lab" alt="A cross-section of ground with two rectangular rooms dug into it. The roof of the left room is hatched in yellow, the roof of the right room is cross-hatched in red." title="The game’s own stability overlay."]]Yellow hatching marks a strained roof, red cross-hatching a critical one. The forecast a player sees before digging runs the same code as the collapse.[[/img]]
+
+[[sim name="cavein" ratio="16/9" title="Dig a room and watch the roof." alt="A cross-section of soil with a small room dug into it. Each roof is labelled with its span and the span it is allowed."]]The game’s formula and thresholds on a coarse grid. Drag to dig. Place a post to split a span, or soak the ground and watch a safe roof turn critical. What falls is counted, and all of it ends up as rubble. With a keyboard, focus the picture, move with the arrow keys and press Enter.[[/sim]]
+
+<p>What falls is local, at most 3 m at a time, and it is conserved: the debris settles as rubble with the same area as the hole it left. The whole rule fits in a few lines.</p>
+
+[[code path="Scripts/World/Terrain/StructuralModel.cs" by="Written by an AI coding agent"]]
+public static float AllowedSpan(TerrainMaterialDef def, float strengthFactor, float thickness)
+{
+    float t = Mathf.Clamp(thickness, 0.25f, MaxThickness);
+    float units = t <= 1f ? SpanPerMaterialUnit * t : SpanPerMaterialUnit + SpanPerExtraMetre * (t - 1f);
+    return Mathf.Max(0.01f, def.tensileSpan * strengthFactor * units * EnvironmentDifficulty.Current.structuralMargin);
+}
+
+/// <summary>
+/// How much an arched underside helps (spec §10.1): rise relative to the span carries load to the sides, but
+/// only when the roof is thick enough to hold an arch above the opening.
+/// </summary>
+public static float ArchFactor(float rise, float length, float thickness) =>
+    1f + Mathf.Clamp01(rise / Mathf.Max(0.1f, 0.3f * length)) * Mathf.Clamp01((thickness - 0.5f) / 1f) * 1.5f;
+
+/// <summary>
+/// Seconds between a span going Critical and falling (spec §6.5 progressive failure): a span just past its limit
+/// creaks for a long while, a badly overloaded one gives little time. Sudden failure stays reserved for spans
+/// far beyond their limit (<see cref="TerrainStability.SuddenAt"/>).
+/// </summary>
+public static float WarningDelay(float ratio) =>
+    ratio < 1.3f ? Mathf.Lerp(12f, 8f, (ratio - 1f) / 0.3f)
+    : ratio < 2f ? Mathf.Lerp(8f, 4f, (ratio - 1.3f) / 0.7f)
+    : ratio < 3f ? Mathf.Lerp(4f, 1.75f, (ratio - 2f))
+    : 1.75f;
+[[/code]]
+
+<p>Checked by 17 automated collapse and structure tests. One scenario still fails in the last run: after a roof weakened by rain comes down, the colony needs 478 seconds to clear it against a limit of 240.</p>
+
+<h2>Water that adds up</h2>
+
+<p class="claim">[[ev built tested]]Water lives on the same grid as the ground and is stored as whole numbers: 65,536 units fill a cell. Each step works out every cell’s outflow from the state at the start of that step and applies all of it at once. The total is exact, no cell goes negative, and the order in which cells are visited cannot bias the result. Still water goes to sleep and costs nothing.</p>
+
+<p>It is drawn from the simulation, not beside it. The cells around the camera go into a small texture and a shader rebuilds a smooth surface from them, so water never reaches further than the cells that hold it. When a step would take too long the water slows down for a moment. Nothing is dropped or created.</p>
+
+[[seq src="hollowkin/dive" fps="3" kind="lab" alt="A small creature runs along a ledge towards a pool of water." title="A Kin dives, swims and surfaces."]]Twelve frames, 0.36 s apart. Swimming, buoyancy and running out of air are part of the same body simulation.[[/seq]]
+
+<p>My note after playing was: “The water now looks ten times better, but thin strands, such as falling water, still look a bit weird.” Phase 16.6 reworked thin water. That rework has only been judged from frame sequences, not from video and not yet by a player.</p>
+
+<h2>Seeing only what your Kin sees</h2>
+
+<p class="claim">[[ev built played]]You see what your Kin can see. Sight has a direction and is blocked by the ground, and places you have been stay on screen, dimmed, as memory. This is the one system here with my own verdict from playing it: “The new field of view system is great.”</p>
+
+[[img src="hollowkin/stalker" kind="lab" alt="A small creature on a ledge faces left. Directly behind where it was looking a moment ago stands a much larger dark predator with a glowing orange eye. Everything outside the creature’s view is black." title="The Kin has just turned around."]]Until it did, the Stalker behind it was not drawn.[[/img]]
+
+<h2>Bodies with insides</h2>
+
+<p class="claim">[[ev built tested]]Every creature has an anatomy: body parts made of tissue layers, organs with functions, and connections for structure, blood and nerves. A hit follows a wound path through those layers and reports what it broke. Abilities are not switches. They are added up from the parts that still work, so walking, gripping, biting and sensing each go when the organ or limb behind them goes.</p>
+
+[[img src="hollowkin/anatomy" kind="lab" alt="Three four-legged animals of different species stand in a row on flat ground. Each shows a different injury." title="Three animals from an anatomy test, each with a different injury."]][[/img]]
+
+<p>The same body state stays with a creature when it leaves the screen. An animal that was bleeding when you last saw it has gone on bleeding since.</p>
+
+<h2>A colony that plans for itself</h2>
+
+<p class="claim">[[ev built tested]]The colony has two layers that are kept apart on purpose. A planner looks at the settlement every 3 seconds and lists what it needs, each need with an urgency and a reason in words. Every 8 seconds it takes the most urgent need that a building can answer and places an ordinary blueprint, through the same call the player’s build menu uses. Nothing appears finished.</p>
+
+<p>The Kin do the rest. Each takes jobs from a shared board under a lease that runs out 7 seconds after its last sign of progress. A worker that dies, is carried off or gets stuck frees its job without anyone cleaning up. Materials are walked to the site, and building takes labour time.</p>
+
+[[img src="hollowkin/starter-plan" wide="1" kind="lab" alt="The game’s build menu beside a cave. Dashed outlines on the cave floor mark where nests and stores are planned, and a hatched area marks protected ground." title="One click asks the colony to plan a first settlement."]]It surveys the cave, proposes nests and stores where its own placement checks pass, and waits for approval. Every building still needs gathered materials and labour.[[/img]]
+
+<p>A watchdog covers the cases where this still goes wrong. A project without progress for 45 seconds has its claims dropped. After 90 seconds a colony project on impossible ground is cancelled and placed somewhere else. A project the player placed is flagged and never removed.</p>
+
+<div class="table-scroll">
+<table>
+  <caption>The problems Phase 16.6 started from, measured by automated scenarios before and after.</caption>
+  <thead><tr><th>Scenario</th><th>Before</th><th>After</th></tr></thead>
+  <tbody>
+    <tr><th>A lone Kin builds a nest</th><td>impossible</td><td>builds a camp and a nest</td></tr>
+    <tr><th>Materials 20 m away, out of sight</th><td>104 s</td><td>26 s, because workers search</td></tr>
+    <tr><th>One worker is hungry</th><td>never finished, and building stopped for everyone</td><td>11 s, and the others carry on</td></tr>
+    <tr><th>No materials anywhere</th><td>waits for ever without saying why</td><td>workers search, and the status names what is missing</td></tr>
+    <tr><th>The colony digs itself a new room</th><td>11 of 21 runs</td><td>45 of 50 and 47 of 50</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="claim">[[ev experimental]]That last row is a miss and should be read as one. The target was 98 %. The colony still stalls on an unsafe first cut for the doorway, on a post that loses its footing, or on a dig too ragged to stand in.</p>
+
+[[img src="hollowkin/emergency" kind="lab" alt="The colony screen of a settlement called Rootfast. Under the heading Needs attention it lists a cave-in in the home and digging that is held back until a roof post is placed." title="A cave-in at home, as the colony reports it."]]What happened, what the Kin are doing about it, and what is holding them back. Flood, cave-in and blocked-entrance trials passed 38 of 38 in the last run.[[/img]]
+
+[[img src="hollowkin/colony" kind="lab" alt="The colony screen listing members by name. Each has a health value, needs and a button to take control. One member is expanded to show its condition, skills and who it knows." title="A colony of 18."]]Each Kin has its own condition, needs and relationships, and you can take control of any of them.[[/img]]
+
+<h2>A world that carries on off screen</h2>
+
+<p class="claim">[[ev built tested]]The games I like best give the feeling that the world does not wait for you. Here that is a system. Within 24 m of the player a creature is a full physics body with a brain. Further out it becomes a record that is advanced on a slower clock, with the same anatomy and needs. Further still, ordinary wildlife folds into a population count per 32 m region, with births, deaths, hunting and migration as rates per day.</p>
+
+<p>An animal that is injured or otherwise particular is never folded into a count, because a count would erase what makes it particular. Each creature has exactly one authority at any moment, so nothing is simulated twice or lost in the hand-over.</p>
+
+<p>Measured in the editor, this costs about 0.24 ms a frame for 1,005 records. It has two limits. An animal without a body does not travel: it rests where it was. And a colony area that is not loaded is frozen, not simulated.</p>
+
+<p>The spider on the home page does the same thing in miniature. Leave and come back, and it tells you what it estimates happened while you were away.</p>
+
+<h2>What the tests say</h2>
+
+<p class="claim">[[ev tested]]The project has 833 test methods, which run as about 1,000 cases. Most are play-mode scenarios: build a world in code, let the game run, measure what happened. The last full run was on 11 December 2026.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Suite</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><th>Edit mode</th><td>192 of 192</td></tr>
+    <tr><th>Play mode</th><td>813 passed, 11 failed, 1 skipped, of 825</td></tr>
+    <tr><th>Traversal trials</th><td>42 of 42</td></tr>
+    <tr><th>Emergency trials</th><td>38 of 38</td></tr>
+    <tr><th>Room expansion trials</th><td>45 of 50, against a target of 98 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Five of the 11 failures are the room expansion runs. The other six are older than the last phase or pass when run again, and the report lists each with its cause. No assertion was removed, no time limit raised and no failing seed dropped to get these numbers.</p>
+
+<p>Performance was measured on my laptop: a Ryzen 7 5800H with an RTX 3060, on Ubuntu. A colony of 12 Kin runs at a 95th-percentile frame time of 12.7 to 13.8 ms in the standalone build. With 50 or 100 creatures on screen it takes 14 to 31 ms and misses the 16.7 ms target.</p>
+
+[[img src="hollowkin/linux-build" kind="build" alt="The game running in a cave lit by glowing mushrooms, with the build menu open and a green outline where a nest can be placed." title="The Linux release build."]]An agent drove this build with scripted input and found four faults that the test suite had missed. The Windows build has only been started under Wine, as far as its main menu.[[/img]]
+
+<p>What automated tests cannot tell me is whether the game is understandable and fun. I play the builds between phases, and what I find decides the next one. A structured playtest of the latest phase has not happened yet.</p>
+
+<h2>What is not done</h2>
+
+<ul class="plainlist">
+  <li>Nothing from the latest phase has been playtested by a person, and the reports of the phases before it say the same about themselves.</li>
+  <li>The colony’s room expansion fails in 3 to 5 runs out of 50.</li>
+  <li>50 and 100 creatures miss the frame-time target.</li>
+  <li>The Weaver does not yet move smoothly on walls and ceilings.</li>
+  <li>The Stalker kills an armoured Kin in under two seconds. That misses the balance target. The decision on what to change is mine, and I have not made it yet.</li>
+  <li>Construction has one material and no roofs, doors or bridges.</li>
+  <li>There is no music. Sound is a library of 50 recorded effects.</li>
+  <li>Four of the planned species are names only.</li>
+  <li>The Windows build has never been run on Windows.</li>
+  <li>There is no public build or public repository yet.</li>
+</ul>
+
+</div>
+
+<nav class="pager" aria-label="More work">
+  <a href="/work/house-of-ghosts/"><span>Next project</span>House of Ghosts</a>
+  <a href="/method/"><span>Background</span>How I work</a>
+</nav>
+</article>

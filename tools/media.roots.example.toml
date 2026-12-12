@@ -1,0 +1,5 @@
+# Copy to media.roots.toml and point each name at the folder that holds the source captures.
+hollowkin = "~/Hollowkin/Tools/out/shots"
+hog = "~/path/to/house-of-ghosts/renders"
+ppa-tutorial = "~/path/to/recordings"
+ppa-match = "~/path/to/recordings"

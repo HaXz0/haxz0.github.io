@@ -1,0 +1,19 @@
+<footer class="ground">
+  <svg class="ground-edge" viewBox="0 0 1100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22l38-6 52 4 44-9 61 5 37-8 66 3 48 7 55-6 70 2 41-7 58 6 49 5 62-9 45 4 57-3 66 8 43-6 59 2 51-5 48 6 50-4v31z"/></svg>
+  <div class="ground-inner">
+    <div class="ground-contact">
+      <h2>Get in touch</h2>
+      <p>If you are looking for an intern for gameplay, systems or VR interaction work, I would like to hear from you. {{#if site.email}}Mail is the quickest way to reach me.{{else}}My e-mail address is on my GitHub profile, where GitHub shows it to signed-in visitors.{{/if}}</p>
+      <ul class="ground-links">
+        <li><a href="{{site.github}}" rel="me">github.com/{{site.handle}}</a></li>
+        {{#if site.email}}<li><a href="mailto:{{site.email}}">{{site.email}}</a></li>
+        {{/if}}<li><a href="/cv/">Curriculum vitae</a></li>
+      </ul>
+    </div>
+    <div class="ground-meta">
+      <p>{{site.name}}, {{site.location}}.</p>
+      <p>Made with AI assistance and labelled as such. <a href="/method/#this-site">How this site was made</a>.</p>
+      <p class="ground-build">Updated {{site.updated}}. Build <span data-build>{{build}}</span>. <a href="{{site.repo}}">Source</a>.</p>
+    </div>
+  </div>
+</footer>

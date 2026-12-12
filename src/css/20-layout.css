@@ -1,0 +1,141 @@
+:root {
+  /* Distance from the viewport edge to the content column on any screen width. */
+  --edge: max(var(--gutter), calc((100vw - var(--wide)) / 2));
+}
+
+.wrap {
+  padding-inline: var(--edge);
+}
+
+/* ---------------------------------------------------------------- masthead */
+.masthead {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 2rem;
+  padding: 1.5rem var(--edge) 0;
+  font-size: var(--t-note);
+  line-height: 1.3;
+}
+
+.masthead-name {
+  font-size: 1.0625rem;
+  font-weight: 720;
+  text-decoration: none;
+}
+
+.masthead nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+}
+
+.masthead nav a {
+  text-decoration-color: transparent;
+  padding-block: 0.25rem;
+}
+.masthead nav a:hover { text-decoration-color: currentColor; }
+.masthead nav a[aria-current] {
+  text-decoration-color: var(--ember);
+  text-decoration-thickness: 0.14em;
+}
+
+.theme-toggle {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-block: -0.4rem;
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle svg { transition: rotate 260ms ease; }
+:root[data-theme="dark"] .theme-toggle svg { rotate: 180deg; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle svg { rotate: 180deg; }
+}
+
+/* ---------------------------------------------------------------- bands
+   The home page is a landscape seen side on: each section is a nearer hill, and the footer is the
+   ground. A band draws its own ridge line above itself. */
+.band {
+  position: relative;
+  background: var(--band, var(--mist));
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(4rem, 10vw, 7.5rem);
+}
+
+.band-ridge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(2.5rem, 7vw, 5.5rem);
+  fill: var(--band, var(--mist));
+  pointer-events: none;
+}
+
+.band-near { --band: var(--ridge-far); }
+.band-nearer { --band: var(--ridge-mid); }
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.band-head p { max-width: 34rem; color: var(--ink-soft); font-size: var(--t-note); }
+
+/* ---------------------------------------------------------------- ground (footer) */
+.ground {
+  position: relative;
+  background: var(--ground);
+  color: var(--ground-ink);
+  padding: clamp(3rem, 7vw, 5rem) var(--edge) 2.5rem;
+  font-size: var(--t-note);
+}
+
+.ground-edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(1.25rem, 3vw, 2.25rem);
+  fill: var(--ground);
+  pointer-events: none;
+}
+
+.ground-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 7vw, 6rem);
+  align-items: end;
+}
+
+.ground h2 { font-size: var(--t-h2); margin-bottom: 0.9rem; }
+.ground-contact p { max-width: 33rem; font-size: var(--t-body); }
+.ground a { text-decoration-color: rgb(220 214 201 / 0.5); }
+.ground a:hover { text-decoration-color: currentColor; }
+.ground :focus-visible { outline-color: #ffb040; }
+
+.ground-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.4rem;
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.ground-meta { color: var(--ground-soft); display: grid; gap: 0.35rem; }
+.ground-meta a { color: var(--ground-ink); }
+.ground-build [data-build] { font-family: var(--mono); font-size: 0.8em; }
+
+@media (max-width: 46rem) {
+  .ground-inner { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.full_title}}</title>
+<meta name="description" content="{{page.description}}">
+<meta name="author" content="{{site.name}}">
+<meta name="build" content="{{build}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cdd8d1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211b17" media="(prefers-color-scheme: dark)">
+{{#if page.noindex}}<meta name="robots" content="noindex">
+{{else}}<link rel="canonical" href="{{page.canonical}}">
+{{/if}}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:url" content="{{page.canonical}}">
+<meta property="og:image" content="{{page.image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{fonts}}/piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{assets}}/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="module" src="{{assets}}/js/site.js"></script>
+<noscript><style>.hero-plate { display: none; }</style></noscript>
+{{#if jsonld}}<script type="application/ld+json">{{{jsonld}}}</script>
+{{/if}}</head>
+<body class="kind-{{page.kind}}">
+<a class="skip" href="#main">Skip to content</a>
+{{> masthead}}
+<main id="main">
+{{{content}}}
+</main>
+{{> footer}}
+</body>
+</html>

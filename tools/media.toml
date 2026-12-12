@@ -1,0 +1,134 @@
+# Every image, frame sequence and clip on the site, and where it comes from.
+# After editing, run: python3 tools/media.py
+
+# ------------------------------------------------------------------ Hollowkin
+[[image]]
+key = "hollowkin/shelter-fire"
+src = "hollowkin:p15l_shelter_fire.png"
+
+[[image]]
+key = "hollowkin/forest-day"
+src = "hollowkin:p15l_forest_day.png"
+
+[[image]]
+key = "hollowkin/stalker"
+src = "hollowkin:p165_E1_turned_left.png"
+
+[[image]]
+key = "hollowkin/colony"
+src = "hollowkin:p165_G_large_members_top.png"
+
+[[image]]
+key = "hollowkin/emergency"
+src = "hollowkin:p166_V17_emergency.png"
+
+[[image]]
+key = "hollowkin/starter-plan"
+src = "hollowkin:p166_V10_starter_preview.png"
+
+[[image]]
+key = "hollowkin/structure"
+src = "hollowkin:p165_B_structure_overlay.png"
+
+[[image]]
+key = "hollowkin/anatomy"
+src = "hollowkin:p10_lineup_right.png"
+
+[[image]]
+key = "hollowkin/linux-build"
+src = "hollowkin:p166_build_linux_j2.png"
+
+[[image]]
+key = "hollowkin/weaver-profile"
+src = "hollowkin:hw_A_flat_walk.png"
+crop = "1280x480+0+40"
+level = "0%,45%,1.25"
+
+[[sequence]]
+key = "hollowkin/weather"
+frames = ["hollowkin:p15l_forest_day.png", "hollowkin:p15l_forest_fog.png", "hollowkin:p15l_forest_rain.png", "hollowkin:p15l_forest_storm.png", "hollowkin:p15l_forest_night.png"]
+labels = ["Clear", "Fog", "Rain", "Storm", "Night"]
+
+[[sequence]]
+key = "hollowkin/descent"
+frames = ["hollowkin:p15l_open_wilderness.png", "hollowkin:p15v_shallow.png", "hollowkin:p15v_fungal.png", "hollowkin:p15v_deep.png", "hollowkin:p15v_abyssal.png"]
+labels = ["Surface", "Shallow caves", "Fungal caverns", "Deep", "Abyss"]
+
+[[sequence]]
+key = "hollowkin/weaver-hunt"
+frames = ["hollowkin:hw30_4202_R_000.png", "hollowkin:hw30_4202_R_010.png", "hollowkin:hw30_4202_R_020.png", "hollowkin:hw30_4202_R_030.png", "hollowkin:hw30_4202_R_040.png", "hollowkin:hw30_4202_R_050.png", "hollowkin:hw30_4202_R_060.png", "hollowkin:hw30_4202_R_070.png", "hollowkin:hw30_4202_R_080.png", "hollowkin:hw30_4202_R_090.png", "hollowkin:hw30_4202_R_100.png", "hollowkin:hw30_4202_R_110.png", "hollowkin:hw30_4202_R_120.png", "hollowkin:hw30_4202_R_130.png", "hollowkin:hw30_4202_R_140.png", "hollowkin:hw30_4202_R_150.png", "hollowkin:hw30_4202_R_160.png", "hollowkin:hw30_4202_R_170.png", "hollowkin:hw30_4202_R_180.png", "hollowkin:hw30_4202_R_190.png", "hollowkin:hw30_4202_R_200.png", "hollowkin:hw30_4202_R_210.png", "hollowkin:hw30_4202_R_220.png", "hollowkin:hw30_4202_R_230.png"]
+crop = "840x280+204+262"
+level = "0%,82%,1.9"
+width = 840
+
+[[sequence]]
+key = "hollowkin/dive"
+strip = "hollowkin:p165_D07_creature_enters_water.png"
+tile = "480x270"
+count = 12
+width = 960
+
+[[sequence]]
+key = "hollowkin/climb"
+strip = "hollowkin:p165_A_irregular_wall_climb.png"
+tile = "480x270"
+count = 12
+width = 960
+
+# ------------------------------------------------------------------ House of Ghosts
+[[image]]
+key = "house-of-ghosts/reception"
+src = "hog:play_01_reception_spawn.png"
+widths = [800, 1280]
+
+[[image]]
+key = "house-of-ghosts/rig"
+src = "hog:play_02_reception_console.png"
+widths = [800, 1280]
+
+[[image]]
+key = "house-of-ghosts/stations"
+src = "hog:play_10_interaction_north.png"
+widths = [800, 1280]
+
+[[image]]
+key = "house-of-ghosts/range"
+src = "hog:play_22_range_side.png"
+widths = [800, 1280]
+
+# ------------------------------------------------------------------ PewPewArena
+[[image]]
+key = "pewpewarena/boot"
+src = "ppa-tutorial:2026-10-20 10-13-07.mp4"
+at = 20
+widths = [800, 1600]
+
+[[image]]
+key = "pewpewarena/narrator"
+src = "ppa-tutorial:2026-10-20 10-13-07.mp4"
+at = 75
+widths = [800, 1600]
+
+[[video]]
+key = "pewpewarena/intro"
+src = "ppa-tutorial:2026-10-20 10-13-07.mp4"
+start = 36
+duration = 17
+poster = 49
+crf = 29
+
+[[video]]
+key = "pewpewarena/tutorial"
+src = "ppa-tutorial:2026-10-20 10-13-07.mp4"
+start = 63
+duration = 16
+poster = 75
+crf = 28
+
+[[video]]
+key = "pewpewarena/duel"
+src = "ppa-match:TrailerFootage.mp4"
+start = 657
+duration = 13
+poster = 664
+crf = 28

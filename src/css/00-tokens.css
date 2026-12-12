@@ -1,0 +1,78 @@
+/* Colours are taken from Hollowkin's own captures: daylight mist on the surface, cave earth and
+   firelight below. "Surface" is the light theme, "below" the dark one. */
+
+@font-face {
+  font-family: "Piazzolla";
+  src: url("%FONTS%/piazzolla.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Piazzolla";
+  src: url("%FONTS%/piazzolla-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612 Mono";
+  src: url("%FONTS%/b612mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612 Mono";
+  src: url("%FONTS%/b612mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --mist: light-dark(#cdd8d1, #211b17);
+  --mist-deep: light-dark(#bfcdc4, #2a221c);
+  --ridge-far: light-dark(#b4c4ba, #2a221c);
+  --ridge-mid: light-dark(#94a99e, #342a20);
+  --ridge-near: light-dark(#71867d, #413325);
+  --ink: light-dark(#121a16, #dfe6df);
+  --ink-soft: light-dark(#38443e, #a9b4ab);
+  --plate: light-dark(#e7ede8, #16120f);
+  --rule: light-dark(rgb(18 26 22 / 0.24), rgb(223 230 223 / 0.2));
+  --rule-strong: light-dark(rgb(18 26 22 / 0.55), rgb(223 230 223 / 0.5));
+  --ember: light-dark(#8a3a12, #ffb040);
+  --ground: light-dark(#382d24, #130f0d);
+  --ground-ink: #dcd6c9;
+  --ground-soft: #a89f90;
+
+  /* Read by the canvas demos. */
+  --sim-strand: light-dark(#1b2520, #e9eee8);
+  --sim-body: light-dark(#141a17, #0c0a09);
+  --sim-rim: light-dark(#51635a, #8a7a66);
+  --sim-eye: #d8342b;
+  --sim-signal: light-dark(#b0501a, #ffb040);
+  --sim-cocoon: light-dark(#f4f7f3, #efeae0);
+  --sim-terrain: light-dark(#43352a, #3b2e23);
+  --sim-terrain-edge: light-dark(#2a2019, #5a4634);
+  --sim-water: light-dark(#3f6f78, #2f5b63);
+
+  --serif: "Piazzolla", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "B612 Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --margin-col: 9.5rem;
+  --measure: 39rem;
+  --wide: 76rem;
+
+  --t-small: 0.8125rem;
+  --t-note: 0.9375rem;
+  --t-body: 1.125rem;
+  --t-lead: clamp(1.2rem, 1.02rem + 0.75vw, 1.5rem);
+  --t-h3: 1.5rem;
+  --t-h2: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem);
+  --t-h1: clamp(2.6rem, 1.4rem + 5.4vw, 5.6rem);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

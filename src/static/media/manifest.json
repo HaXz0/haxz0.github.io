@@ -1,0 +1,245 @@
+{
+ "hollowkin/anatomy": {
+  "h": 450,
+  "w": 800,
+  "widths": [
+   800
+  ]
+ },
+ "hollowkin/climb": {
+  "frames": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11"
+  ],
+  "h": 270,
+  "labels": [],
+  "w": 480
+ },
+ "hollowkin/colony": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hollowkin/descent": {
+  "frames": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04"
+  ],
+  "h": 720,
+  "labels": [
+   "Surface",
+   "Shallow caves",
+   "Fungal caverns",
+   "Deep",
+   "Abyss"
+  ],
+  "w": 1280
+ },
+ "hollowkin/dive": {
+  "frames": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11"
+  ],
+  "h": 270,
+  "labels": [],
+  "w": 480
+ },
+ "hollowkin/emergency": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hollowkin/forest-day": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hollowkin/linux-build": {
+  "h": 450,
+  "w": 800,
+  "widths": [
+   800
+  ]
+ },
+ "hollowkin/shelter-fire": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hollowkin/stalker": {
+  "h": 450,
+  "w": 800,
+  "widths": [
+   800
+  ]
+ },
+ "hollowkin/starter-plan": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hollowkin/structure": {
+  "h": 450,
+  "w": 800,
+  "widths": [
+   800
+  ]
+ },
+ "hollowkin/weather": {
+  "frames": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04"
+  ],
+  "h": 720,
+  "labels": [
+   "Clear",
+   "Fog",
+   "Rain",
+   "Storm",
+   "Night"
+  ],
+  "w": 1280
+ },
+ "hollowkin/weaver-hunt": {
+  "frames": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23"
+  ],
+  "h": 280,
+  "labels": [],
+  "w": 840
+ },
+ "hollowkin/weaver-profile": {
+  "h": 300,
+  "w": 800,
+  "widths": [
+   800
+  ]
+ },
+ "house-of-ghosts/range": {
+  "h": 720,
+  "w": 1280,
+  "widths": [
+   800,
+   1280
+  ]
+ },
+ "house-of-ghosts/reception": {
+  "h": 720,
+  "w": 1280,
+  "widths": [
+   800,
+   1280
+  ]
+ },
+ "house-of-ghosts/rig": {
+  "h": 720,
+  "w": 1280,
+  "widths": [
+   800,
+   1280
+  ]
+ },
+ "house-of-ghosts/stations": {
+  "h": 720,
+  "w": 1280,
+  "widths": [
+   800,
+   1280
+  ]
+ },
+ "pewpewarena/boot": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pewpewarena/duel": {
+  "h": 720,
+  "seconds": 13,
+  "w": 1280
+ },
+ "pewpewarena/intro": {
+  "h": 720,
+  "seconds": 17,
+  "w": 1280
+ },
+ "pewpewarena/narrator": {
+  "h": 900,
+  "w": 1600,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pewpewarena/tutorial": {
+  "h": 720,
+  "seconds": 16,
+  "w": 1280
+ }
+}

@@ -1,0 +1,4 @@
+.research/
+dist/
+__pycache__/
+tools/media.roots.toml

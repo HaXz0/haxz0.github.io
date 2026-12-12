@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Source of the share image (src/static/media/og.jpg). Render it at 1200 x 630, see README. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Share image</title>
+<style>
+  @font-face { font-family: Piazzolla; src: url("../src/fonts/piazzolla.woff2") format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #211b17; font-family: Piazzolla, Georgia, serif; font-optical-sizing: auto; }
+  .capture { position: relative; height: 404px; overflow: hidden; }
+  .capture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; display: block; }
+  .capture span { position: absolute; right: 28px; bottom: 20px; padding: 4px 12px 5px; border: 1.5px solid #dfe6df; border-radius: 3px; color: #dfe6df; font-size: 19px; font-weight: 500; background: rgb(22 18 15 / 0.55); }
+  .ground { padding: 34px 64px 0; }
+  h1 { margin: 0; color: #dfe6df; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+  p { margin: 18px 0 0; color: #a9b4ab; font-size: 31px; line-height: 1.2; font-weight: 400; }
+</style>
+<div class="capture">
+  <img src="../src/static/media/hollowkin/forest-day-1600.webp" alt="">
+  <span>Game capture, Hollowkin</span>
+</div>
+<div class="ground">
+  <h1>Leo van Dalfsen</h1>
+  <p>Game systems that work, not just look like they work.</p>
+</div>
+</html>

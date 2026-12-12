@@ -1,0 +1,80 @@
+# Site-wide facts. Everything here can be edited without touching templates.
+
+name = "Leo van Dalfsen"
+handle = "HaXz0"
+url = "https://haxz0.github.io"
+github = "https://github.com/HaXz0"
+repo = "https://github.com/HaXz0/haxz0.github.io"
+description = "Game development student in Zwolle. I design creature, physics and colony systems for games, and test them until the behaviour holds up."
+image = "/media/og.jpg"
+location = "Zwolle area, the Netherlands"
+updated = "December 2026"
+
+# Leave empty to show GitHub as the only contact. Fill in to add a mail link to the footer and the CV.
+email = ""
+
+[[nav]]
+label = "Work"
+url = "/#work"
+section = "/work/"
+
+[[nav]]
+label = "How I work"
+url = "/method/"
+
+[[nav]]
+label = "CV"
+url = "/cv/"
+
+# One entry per project page in src/pages/work/. The order here is the order on the home page and the CV.
+[[projects]]
+slug = "hollowkin"
+title = "Hollowkin"
+lead = true
+kind = "Personal project, in development"
+when = "December 2026, ongoing"
+team = "Solo, with AI coding agents"
+tools = "Unity 6, C#, URP"
+summary = "A 2D survival and colony sandbox where nothing is animated by hand. Creatures walk, climb, hunt and build from rules, on terrain you can dig, flood and collapse."
+role = "I design the game, set the brief for each phase, play the builds and decide what gets redone. AI coding agents write the code and the tests."
+cv = "2D survival and colony sandbox with procedural creatures, destructible terrain, water and colony AI. I design, direct and playtest; AI coding agents write the code and its more than 800 automated tests."
+cover = "hollowkin/shelter-fire"
+cover_alt = "Two small creatures sit beside a campfire inside a cave. One carries a pack. Outside the cave mouth it is dark."
+cover_kind = "capture"
+evidence = ["built", "tested"]
+
+[[projects]]
+slug = "house-of-ghosts"
+title = "House of Ghosts"
+kind = "School project, team of four"
+when = "November 2026, ongoing"
+team = "Four students"
+tools = "Unity 6, XR Interaction Toolkit, Meta Quest 3"
+summary = "A VR horror game for Meta Quest 3. My part is everything the player's body does: hands that stop at walls, a belt that stays on your hips, a flashlight that finds its way back."
+role = "Player rig and VR interaction, menus and comfort settings. I directed AI agents for the code and tested on the headset. Ghost AI, rounds and all 3D art are my teammates' work."
+cv = "Four-person VR horror project for Meta Quest 3. My part: player rig, hands, belt inventory, flashlight, comfort settings and menus, built with AI coding agents and tested on the headset."
+cover = "house-of-ghosts/reception"
+cover_alt = "A plain grey-box room seen in first person: information screens on the side walls, a corridor ahead, and two gloved hands at the bottom of the view."
+cover_kind = "editor"
+evidence = ["built", "played"]
+
+[[projects]]
+slug = "pewpewarena"
+title = "PewPewArena"
+kind = "School team project"
+when = "August to October 2026"
+team = "School team"
+tools = "Unity 6, C#, Netcode for GameObjects"
+summary = "Online one-against-one sniper duels, first to two rounds. I built the tutorial that teaches you to move and shoot, including a narrator whose voice is generated from the subtitle text."
+role = "The tutorial level: layout, scripting, intro sequence and generated audio. The duel itself, with its netcode, weapon and round logic, is a teammate's code."
+cv = "Online 1v1 sniper game made by a school team. I built the single-player tutorial level: scripting, intro sequence, a narrator with a generated voice, and the Linux build."
+cover = "pewpewarena/boot"
+cover_alt = "A black screen filled with green terminal text: a start-up sequence with a progress bar at 68 percent."
+cover_kind = "recording"
+evidence = ["built", "played"]
+
+[redirects]
+"/cv.html" = "/cv/"
+"/projects/hollowkin.html" = "/work/hollowkin/"
+"/projects/house-of-ghosts.html" = "/work/house-of-ghosts/"
+"/projects/pewpewarena.html" = "/work/pewpewarena/"

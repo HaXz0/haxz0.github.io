@@ -1,0 +1,163 @@
+---
+title: House of Ghosts
+description: A four-person VR horror project for Meta Quest 3. My part is the player: hands, belt, flashlight and menus, built with AI agents and tested on the headset.
+kind: study
+---
+<article class="study">
+<header class="study-head">
+  <p class="study-kicker"><a href="/#work">Work</a> / School project, team of four</p>
+  <h1>House of Ghosts</h1>
+  <p class="lead">A VR horror game for Meta Quest 3, made by four students. My part is everything the player’s body does: hands, a belt, a flashlight, menus and comfort settings.</p>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>Player rig, hands, belt, flashlight, menus, training level</dd></div>
+    <div><dt>Code in my part written by</dt><dd>AI coding agents: GitHub Copilot, then Claude</dd></div>
+    <div><dt>Team</dt><dd>Two programmers, two artists</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, XR Interaction Toolkit, OpenXR</dd></div>
+    <div><dt>Started</dt><dd>2 November 2026</dd></div>
+    <div><dt>Status</dt><dd>In development. No headset recording yet.</dd></div>
+  </dl>
+</header>
+
+<div class="study-body">
+
+<h2>What it is</h2>
+
+<p>House of Ghosts is a school project with the Dutch working title <i lang="nl">Kamer vol spoken</i>, a room full of ghosts. The design: you walk through a dark house, find a ghost by listening for it, and catch it by keeping your flashlight on it, over six rounds that get harder.</p>
+
+<p>Four of us are building it for the Quest 3 as a standalone game. Each of us works in a folder of our own inside the Unity project, so the history shows quite exactly who did what. The <a href="https://github.com/HaXz0/HouseOfGhosts">repository is public</a>.</p>
+
+[[img src="house-of-ghosts/rig" kind="editor" alt="A plain room with a wooden floor, a reception desk and three wall screens. At the lower left stand a pair of gloved forearms and a belt, with no body between them." title="The player, as the game sees one."]]Two forearms and a belt. The models are a teammate’s; the scripts on this page move them. This is a render from the Unity editor, because nobody has recorded the game through a headset yet.[[/img]]
+
+<h2>Who made what</h2>
+
+<p>My area is the player: the VR rig, hands and arms, grabbing, the flashlight, the belt, comfort settings, the menus and a training level.</p>
+
+<p>The other programmer wrote the ghost and where it hides, the rule for catching it, the six rounds, the danger meter and the pistol. The two artists made the house and its furniture, and the models of the arms, the flashlight, the pistol and the belt. None of that is my work. Where it shows up in a picture here, the caption says so.</p>
+
+<p>Inside my area I did not type the C#. I told an AI coding agent what I wanted, it wrote the scripts and set up the scene, and I put the headset on. What I found became the next instruction. From 10 November that agent was GitHub Copilot, and on 11 December it was Claude. Much of what I typed in those sessions is a report of something wrong: the wrist menu faced away from me, the flashlight pointed left in my hand, the hands were turned the wrong way round, the flashlight did not go back to the belt.</p>
+
+<p>What is mine:</p>
+
+<ul class="plainlist">
+  <li>Deciding which problems to solve and how the result should feel in the hand.</li>
+  <li>Testing on the headset and saying what is wrong.</li>
+  <li>Fitting my teammates’ models into the rig.</li>
+  <li>Making the Quest builds, on Linux.</li>
+  <li>Deciding what goes into the project.</li>
+</ul>
+
+[[key]]
+
+<h2>A belt that stays on your hips</h2>
+
+<p class="claim">[[ev built played]]A headset knows where your head is and which way it points. It knows nothing about your hips. A belt that simply hangs under the headset swings away when you glance sideways or look down at it, and that is exactly when you reach for it.</p>
+
+<p>I asked for an invisible belt on the hip that takes the flashlight back when you let go. The rule the agent wrote, and that I kept after testing it:</p>
+
+<ul class="plainlist">
+  <li>The hips sit at 60 % of your head height, under the base of the neck and not under the eyes. Nodding does not move them.</li>
+  <li>The belt ignores the first 45° of head turn in either direction.</li>
+  <li>Past that it follows, eased, at the same speed on every frame rate.</li>
+  <li>It is a child of the play space, so teleporting and snap turns carry it along for free.</li>
+</ul>
+
+[[sim name="belt" ratio="16/10" title="The belt rule, seen from above." alt="A person seen from above: a head, shoulders and a belt with a flashlight on the left hip. A wedge in front of the belt shows how far the head can turn before the belt follows."]]Move the pointer to turn the head. The belt ignores a glance and follows a real turn. Drag the flashlight off the hip and let go: it returns in 0.2 to 0.6 seconds, depending on how far it has to travel.[[/sim]]
+
+[[code path="Assets/HouseOfGhosts/Leo/Scripts/PlayerBelt.cs" by="Written by an AI coding agent, to my brief"]]
+var headPosition = origin.InverseTransformPoint(head.position);
+var headRotation = Quaternion.Inverse(origin.rotation) * head.rotation;
+var neck = headPosition + headRotation * neckOffset;
+var hipHeight = Mathf.Max(headPosition.y * hipHeightRatio, minimumHipHeight);
+
+var headYaw = GetHeadYaw(headRotation);
+if (!m_HasYaw)
+{
+    m_BodyYaw = headYaw;
+    m_HasYaw = true;
+}
+else if (deltaTime > 0f)
+{
+    var difference = Mathf.DeltaAngle(m_BodyYaw, headYaw);
+    var targetYaw = headYaw - Mathf.Clamp(difference, -turnDeadZone, turnDeadZone);
+    var blend = 1f - Mathf.Exp(-turnSharpness * deltaTime);
+    m_BodyYaw = Mathf.LerpAngle(m_BodyYaw, targetYaw, blend);
+}
+
+transform.localPosition = new Vector3(neck.x, hipHeight, neck.z);
+transform.localRotation = Quaternion.Euler(0f, m_BodyYaw, 0f);
+[[/code]]
+
+<p>The first version did not take the flashlight back at all, which I found when I tested it. The version that works does its check after the interaction system has finished the frame, so passing the flashlight from one hand to the other never counts as letting go. A flick of the wrist does not throw it either.</p>
+
+<p>The belt model and a second slot for the pistol were added in December. When I wrote this page there was no headset test of those on record.</p>
+
+<h2>Fingers and height</h2>
+
+<p class="claim">[[ev built played]]The artist delivered one animation per hand: a full squeeze. I wanted the index finger on the trigger and the other fingers on the grip. So the squeeze is never played. Each finger group gets its own layer with a mask, and every frame the clip is set to a point in time that matches how far the trigger or the grip is pressed.</p>
+
+[[code path="Assets/HouseOfGhosts/Leo/Scripts/ArmsVRController.cs" by="Written by an AI coding agent, to my brief"]]
+void UpdateFingers(HandRig hand, AnimationClip clip, int physicsHandIndex)
+{
+    var grip = ReadAxis(hand.grip);
+    var index = ReadAxis(hand.trigger);
+    var blend = SmoothingBlend(fingerSharpness);
+    var clipEnd = Math.Max(0d, clip.length - 0.0001d);
+    for (var group = 0; group < k_FingerGroupCount; group++)
+    {
+        var current = hand.fingerCurl[group];
+        var curl = Mathf.Lerp(current, group == k_IndexGroup ? index : grip, blend);
+        // A finger that touches something stops closing there instead of clipping through it.
+        if (physicsRig != null)
+            curl = physicsRig.LimitFingerCurl(physicsHandIndex, group, current, curl);
+        hand.fingerCurl[group] = curl;
+        hand.fingerPlayables[group].SetTime(curl * clipEnd);
+    }
+}
+[[/code]]
+
+<p>The arms have to fit the person wearing them. The first calibration asked for a T-pose and measured arm span. I replaced it with the way Blade &amp; Sorcery does it: look straight ahead, press a button, and get your height in centimetres. It counts down three seconds and then samples your eye height for one. If you tilt your head more than 15° or move more than 3 cm it starts sampling again with a hint, and does not make you begin from the countdown.</p>
+
+<h2>Hands that stop at walls</h2>
+
+<p class="claim">[[ev built]]Tracked hands pass through everything. I asked for hands that behave more like the ones in Bonelab. Each hand is now a physics body that is sent, every physics step, at the speed it needs to reach your real hand. Contact is not read from collisions. If the body did not arrive where it was sent, something was in the way, and how far it fell short says how hard.</p>
+
+[[code path="Assets/HouseOfGhosts/Leo/Scripts/PhysicsHand.cs" by="Written by an AI coding agent, to my brief"]]
+// Unobstructed, the body lands exactly on the pose it chased. Any shortfall means something was in the way.
+var error = Vector3.Distance(m_Body.position, m_LastChased.position) +
+    Quaternion.Angle(m_Body.rotation, m_LastChased.rotation) * Mathf.Deg2Rad * k_AngleToDistance;
+m_Contact = Mathf.InverseLerp(k_ContactStart, k_ContactFull, error);
+[[/code]]
+
+<p>The same change limits the laser pointer to menus. Anything further than 20 cm from your hand cannot be grabbed, so you have to reach for a door handle. A hold that already exists is never broken, or a door that swings away from your controller would slip out of your hand.</p>
+
+<p>Headset builds were made after this change, but I have no written verdict on how the hands feel. So they carry no “Played” mark.</p>
+
+[[img src="house-of-ghosts/stations" kind="editor" alt="A wall of practice stations under a sign that reads Hands-on stations: a door, a cupboard, a drawer, a lamp and a switch, each with a floating label." title="Doors, drawers and switches to practise on."]]The stations of the training level. Handles turn on a hinge and the lamp has a real switch.[[/img]]
+
+<h2>A training level that leaves my teammate’s pistol alone</h2>
+
+<p class="claim">[[ev experimental tested]]The newest part is a training level: a reception, rooms for moving, handling objects and using the equipment, a shooting range and a small practice house. I gave the agent one hard rule for it, which was to change nothing outside my own folders. The range still has to count real hits from my teammate’s pistol. So it listens to an event the pistol already sends, casts the same ray again, and takes whatever that ray stopped on.</p>
+
+[[img src="house-of-ghosts/range" kind="editor" alt="A long room with a counter in front and about twenty ring targets and blue figures on stands at different distances. A scoreboard hangs on the far wall." title="The shooting range."]]The range and its scoring are in my part. The pistol it scores is a teammate’s.[[/img]]
+
+<p>It has been checked in the editor only, by a script that fires the pistol from a fixed pose. The level is not in the build list yet, so it has not run on a headset.</p>
+
+<h2>What is not done</h2>
+
+<ul class="plainlist">
+  <li>There is no recording through the headset. Every picture on this page is a render from the editor.</li>
+  <li>The training level and the December menus have no headset test on record.</li>
+  <li>The physics hands have no written verdict.</li>
+  <li>There are no sound files in my part of the project yet. Sounds for the house, doors and drawers are on my list.</li>
+  <li>Performance on the Quest has not been measured for my part.</li>
+  <li>The team’s planned playtests have not been run.</li>
+  <li>A win and lose screen, shared with the other programmer, is still on the board.</li>
+</ul>
+
+</div>
+
+<nav class="pager" aria-label="More work">
+  <a href="/work/pewpewarena/"><span>Next project</span>PewPewArena</a>
+  <a href="/work/hollowkin/"><span>Previous project</span>Hollowkin</a>
+</nav>
+</article>

@@ -1,0 +1,134 @@
+---
+title: PewPewArena
+description: An online 1v1 sniper game by a school team. My part is the tutorial level, with a narrator whose voice is generated from its own subtitles.
+kind: study
+---
+<article class="study">
+<header class="study-head">
+  <p class="study-kicker"><a href="/#work">Work</a> / School team project</p>
+  <h1>PewPewArena</h1>
+  <p class="lead">An online one-against-one sniper duel, made by a school team in nine weeks. I built the tutorial that teaches you to move and shoot. The duel itself is my teammates’ work.</p>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>The tutorial level: layout, scripting, intro and generated audio</dd></div>
+    <div><dt>Not my part</dt><dd>The duel: netcode, weapon, rounds, interface and both maps</dd></div>
+    <div><dt>My share of the history</dt><dd>90 of 340 commits</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, Netcode for GameObjects, Unity Relay</dd></div>
+    <div><dt>When</dt><dd>21 August to 23 October 2026</dd></div>
+    <div><dt>Status</dt><dd>Ended in October 2026</dd></div>
+  </dl>
+</header>
+
+<div class="study-body">
+
+<h2>What it is</h2>
+
+<p>Two players, one sniper rifle each. One player hosts and the other joins with a code. The first to win two rounds wins the match. A round lasts at most 60 seconds, and if the clock runs out nobody gets the point.</p>
+
+<p>You have one life per round. With the standard rifle a hit to the head or the body ends it, and a hit to the leg leaves you standing on 30 health. The shooter’s own game shows the shot straight away. The host then runs it again, and only the host deals damage.</p>
+
+[[video src="pewpewarena/duel" kind="recording" title="The duel my tutorial prepares you for."]]Everything in this clip is my teammates’ work: the code, the models and the map. It is here so you know what the tutorial is teaching. The recordings carry music with no licence on record, so every clip on this page is silent.[[/video]]
+
+<h2>Who made what</h2>
+
+<p>Four accounts have commits in the repository, and 90 of the 340 commits are mine. Commits flatter me, though. Counted by the lines that survive in the final version, about 2,600 of the team’s 27,700 lines of code are mine. In the duel itself, four lines are.</p>
+
+<p>One teammate wrote nearly all of the duel: the match and round logic, the sniper, health and hit zones, movement, the interface and the online lobby. The others made the 3D models and worked on the second map.</p>
+
+<p>My part is the tutorial level, a single-player level you start from the main menu. Of the 42 commits to that scene, 40 are mine. Outside it I did small things:</p>
+
+<ul class="plainlist">
+  <li>The first grey-box arena in week one. Teammates reworked it, and it is not the map in the final game.</li>
+  <li>A fix so that objects on Unity’s “Ignore Raycast” layer stopped swallowing shots. That is two of my four lines.</li>
+  <li>The Linux build.</li>
+</ul>
+
+<p>I began using an AI coding assistant during this project, and parts of the tutorial’s code were written with it. Unlike my other two projects, the history does not record which parts. So read “built” on this page as designed, put together and tested by me, not as typed by hand.</p>
+
+[[key]]
+
+<h2>An intro that runs while the game is frozen</h2>
+
+<p class="claim">[[ev built played]]The level opens on a green terminal that boots for 24 seconds while nothing else moves. Then the text breaks: letters mutate one by one, lines shear sideways, and gaps are torn into them until the screen is empty.</p>
+
+[[video src="pewpewarena/intro" kind="recording" title="The end of the boot sequence, and the text coming apart."]]Recorded from the Linux build on 20 October 2026. Escape skips the whole sequence.[[/video]]
+
+<p>The sequence sets the game’s time scale to zero and runs on unscaled time. The player and the physics cannot move until it hands over. Every setting it touches is saved first and put back when it finishes, when you skip it, and when the object is destroyed. The restoring is there because an early version could leave you stuck in a blurred screen.</p>
+
+[[code path="Assets/Tutorial Level Assets/Scripts/TutorialBootSequence.cs" by="Tutorial level, my part"]]
+previousTimeScale = Time.timeScale;
+Time.timeScale = 0f;
+// ...
+elapsed += Time.unscaledDeltaTime;
+// ...
+Time.timeScale = previousTimeScale;
+if (playerController != null) playerController.InputEnabled = previousInputEnabled;
+[[/code]]
+
+<h2>A narrator with no voice actor</h2>
+
+<p class="claim">[[ev built played]]The tutorial is led by a speaker that follows you and talks. There was nobody to record, so the voice is generated: a short mumbled burst of sound for every word. An editor tool builds each sound file from the sentence itself.</p>
+
+<p>The subtitles appear word by word, and they use the same timeline as the sound: every word gets a length from its number of letters, with a pause after punctuation. Text and voice are both worked out from that one list, so they cannot drift apart.</p>
+
+[[video src="pewpewarena/tutorial" kind="recording" title="The narrator’s first line."]]The subtitle fills in one word at a time. The label in the top left corner is debug text from the first-person controller, which is a third-party asset.[[/video]]
+
+[[sim name="narrator" ratio="2/1" title="One timeline for the words and the voice." alt="A speaker beside a line of subtitle text. Below it a timeline shows one bar per word, with a curve for loudness and a curve for the size of the speaker."]]The same recipe in your browser: the timing rule, the voice and the spring that makes the speaker pulse. Change the line and the timeline changes with it. Sound is off until you switch it on. The speaker’s pulse is drawn eight times stronger than in the game, and the pitches differ from the game’s files.[[/sim]]
+
+[[code path="Assets/Tutorial Level Assets/Scripts/SpeakerVoiceLineTiming.cs" by="Tutorial level, my part"]]
+foreach (string word in words)
+{
+    float duration = GetWordDuration(word);
+    timeline.Add(new WordTiming(word, cursor, duration));
+    cursor += duration + GapBetweenWords;
+    if (EndsWithPunctuation(word)) cursor += PunctuationPause;
+}
+
+public static float GetWordDuration(string word)
+{
+    string letters = word.Trim(',', '.', '!', '?', ';', ':');
+    float duration = BaseSecondsPerWord + SecondsPerCharacter * letters.Length;
+    return Mathf.Clamp(duration, MinWordDuration, MaxWordDuration);
+}
+[[/code]]
+
+<p>The speaker’s mesh “talks” by reading how loud the output is right now and chasing that with a spring. The spring is underdamped on purpose, so a loud word punches past its target and settles back.</p>
+
+[[code path="Assets/Tutorial Level Assets/Scripts/SpeakerDialogue.cs" by="Tutorial level, my part"]]
+float rms = Mathf.Sqrt(sumSquares / sampleBuffer.Length);
+float target = 1f + rms * scaleIntensity;
+
+// Underdamped spring so loud bursts punch past the target and settle back, instead of a flat lerp.
+float acceleration = (target - scaleMultiplier) * springStiffness - scaleVelocity * springDamping;
+scaleVelocity += acceleration * Time.deltaTime;
+scaleMultiplier += scaleVelocity * Time.deltaTime;
+[[/code]]
+
+<h2>The rest of the level</h2>
+
+<p class="claim">[[ev built played]]After the welcome the level checks one skill at a time. A hangar door comes down only when you have pressed W, A, S and D once each. A pit sends you back to the start and the narrator says “Stupid”. A door falls apart into loose panels and the narrator says “Now wallrun”. At the end, five red cubes jump to a new spot every 2.5 seconds until you have hit all five. Then you are sent back to the main menu with one last remark.</p>
+
+<p>Three things about it should not be blurred:</p>
+
+<ul class="plainlist">
+  <li>The tutorial does not use the duel’s own player. It uses a third-party first-person controller, so it teaches wall-running with different movement code than the match has.</li>
+  <li>Its shooting is a plain ray from the camera. It has no scope, ammunition or reload.</li>
+  <li>The hangar is a third-party environment pack. The layout, the lighting bake, the scripting and the audio are mine.</li>
+</ul>
+
+<h2>What is not right</h2>
+
+<ul class="plainlist">
+  <li>The intro was meant to end on a view of the room drawn as falling green code. In both recordings of the Linux build that part is a black screen. I have not found out whether the fault is in the shader or in the platform, so the clip above stops just before it.</li>
+  <li>W, A, S and D are fixed in the tutorial. It ignores the key bindings you can change in the main game.</li>
+  <li>Objects in the level find each other by name, which breaks without a warning when something is renamed.</li>
+  <li>The intro script still carries about 80 lines from an earlier version that nothing calls.</li>
+  <li>The tutorial’s music has no licence or credit recorded in the project. That is why the clips here are silent.</li>
+</ul>
+
+</div>
+
+<nav class="pager" aria-label="More work">
+  <a href="/work/hollowkin/"><span>First project</span>Hollowkin</a>
+  <a href="/work/house-of-ghosts/"><span>Previous project</span>House of Ghosts</a>
+</nav>
+</article>
