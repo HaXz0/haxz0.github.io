@@ -431,8 +431,9 @@ def build(check: bool = False) -> str:
             f'<meta http-equiv="refresh" content="0; url={new}"><p>This page moved to <a href="{new}">{new}</a>.</p>'
         ).encode()
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = "".join(f"<url><loc>{p['canonical']}</loc><lastmod>{today}</lastmod></url>" for p in pages)
+    # No <lastmod>: the build does not know when a page last changed, and a date stamped at build
+    # time would give the same sources a different build id every day.
+    urls = "".join(f"<url><loc>{p['canonical']}</loc></url>" for p in pages)
     files["sitemap.xml"] = (
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
     ).encode()

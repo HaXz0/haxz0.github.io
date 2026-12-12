@@ -9,6 +9,7 @@ import {
   palette, alpha, fitCanvas, createLoop, button, pointerIn, clamp, lerp, minJerk, random, reducedMotion,
 } from '../kit.js';
 
+const HERO_GAP = 22;   // pixels kept free between the web's lower edge and the hero caption
 const HOP_GAIN = 0.72;
 const FEEL_FLOOR = 0.02;
 const MIN_PLANTED = 4;
@@ -897,14 +898,27 @@ export default function mount(host) {
   function sizeHero() {
     const box = host.getBoundingClientRect();
     const narrow = box.width < 864;
-    const size = narrow
-      ? Math.min(box.width * 0.86, innerHeight * 0.47)
-      : clamp(Math.min(box.width * 0.47, box.height - 250), 300, 720);
+    let size;
+    if (narrow) {
+      size = Math.min(box.width * 0.86, innerHeight * 0.47);
+    } else {
+      // Beside the text, the caption hangs under the web's lower edge, which runs from the canvas's
+      // top left corner to its bottom right one. The web is as large as it can be while that edge
+      // stays clear of the caption's top right corner.
+      const plate = host.querySelector('.hero-plate')?.getBoundingClientRect();
+      const room = plate
+        ? ((plate.top - box.top - HERO_GAP) * 1.1 / 1.04 + (box.right - plate.right)) / 1.1
+        : box.height - 250;
+      size = clamp(Math.min(box.width * 0.47, room), 280, 720);
+    }
     canvas.style.width = `${Math.round(size * 1.1)}px`;
     canvas.style.height = `${Math.round(size * 1.04)}px`;
   }
   if (hero) {
-    new ResizeObserver(sizeHero).observe(host);
+    const watch = new ResizeObserver(sizeHero);
+    watch.observe(host);
+    const plate = host.querySelector('.hero-plate');
+    if (plate) watch.observe(plate);
     sizeHero();
   }
 
